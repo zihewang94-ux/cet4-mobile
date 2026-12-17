@@ -103,6 +103,21 @@
     syncPlayerUi();
   }
 
+  function speakTextFallback(txt) {
+    if (!global.speechSynthesis || !txt) {
+      App.showToast("离线音频未缓存且系统语音不可用");
+      return;
+    }
+    try {
+      global.speechSynthesis.cancel();
+      var u = new global.SpeechSynthesisUtterance(txt);
+      u.lang = "en-US";
+      u.rate = state.rate || 0.9;
+      global.speechSynthesis.speak(u);
+      App.showToast("未缓存 MP3，已切换系统美音朗读");
+    } catch (e) {}
+  }
+
   function bindLongAudioEvents() {
     if (!longAudio || longAudio.__bound) return;
     longAudio.__bound = true;
@@ -561,14 +576,13 @@
           var title = b.getAttribute("data-daily-title");
           var txt = b.getAttribute("data-daily-text");
           if (url) {
+            longAudio.onerror = function () {
+              longAudio.onerror = null;
+              speakTextFallback(txt);
+            };
             playTrack(aid, title, url);
-          } else if (global.speechSynthesis && txt) {
-            // Fallback TTS if MP3 not generated yet
-            global.speechSynthesis.cancel();
-            var u = new global.SpeechSynthesisUtterance(txt);
-            u.lang = "en-US";
-            u.rate = 0.9;
-            global.speechSynthesis.speak(u);
+          } else {
+            speakTextFallback(txt);
           }
         });
       });

@@ -12,6 +12,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./mobile/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./mobile/icons/icon-192.png" />
   <link rel="stylesheet" href="./mobile/app.css" />
+  <script>
+    window.__deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+    });
+  </script>
 </head>
 <body>
   <div class="app-root" id="appRoot">

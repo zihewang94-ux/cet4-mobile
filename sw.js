@@ -6,7 +6,7 @@
  * ============================================================================ */
 "use strict";
 
-const BUILD_VERSION = "49e6f466";
+const BUILD_VERSION = "6bc722a5";
 const SHELL_CACHE = "cet4-shell-v" + BUILD_VERSION;
 const AUDIO_CACHE = "cet4-audio-v1";
 const NETWORK_TIMEOUT_MS = 3000;
@@ -242,7 +242,7 @@ async function handleShellRequest(request, url) {
     const cachedClean = await cache.match(cleanUrl);
     if (cachedClean) return cachedClean;
     if (request.mode === "navigate") {
-      const indexResp = await cache.match("./index.html");
+      const indexResp = await cache.match("./index.html", { ignoreSearch: true });
       if (indexResp) return indexResp;
     }
     return new Response("Offline", { status: 503, statusText: "Offline" });
@@ -263,8 +263,9 @@ self.addEventListener("fetch", (event) => {
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept /qr helper endpoint
+  // Never intercept /qr helper endpoint or explicit prefetch bypass requests
   if (url.pathname === "/qr") return;
+  if (req.headers.get("x-bypass-sw-cache") === "1") return;
 
   if (/\/audio\/.+\.mp3$/i.test(url.pathname)) {
     const cleanUrl = url.origin + url.pathname;

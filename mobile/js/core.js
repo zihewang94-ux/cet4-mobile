@@ -548,7 +548,34 @@
       worried: "worry",
       worries: "worry",
       relied: "rely",
-      relies: "rely"
+      relies: "rely",
+      took: "take",
+      taken: "take",
+      gave: "give",
+      given: "give",
+      knew: "know",
+      known: "know",
+      made: "make",
+      found: "find",
+      kept: "keep",
+      felt: "feel",
+      told: "tell",
+      wrote: "write",
+      written: "write",
+      spoke: "speak",
+      spoken: "speak",
+      left: "leave",
+      bought: "buy",
+      brought: "bring",
+      caught: "catch",
+      taught: "teach",
+      thought: "think",
+      saw: "see",
+      seen: "see",
+      grew: "grow",
+      grown: "grow",
+      began: "begin",
+      begun: "begin"
     };
     (targetWords || []).forEach(function (w) {
       var base = String(w || "").toLowerCase();
@@ -559,6 +586,9 @@
       map[base + "ed"] = base;
       map[base + "d"] = base;
       map[base + "ing"] = base;
+      map[base + "ly"] = base;
+      map[base + "er"] = base;
+      map[base + "est"] = base;
       if (base.endsWith("e")) map[base.slice(0, -1) + "ing"] = base;
       if (base.endsWith("y")) {
         map[base.slice(0, -1) + "ies"] = base;
