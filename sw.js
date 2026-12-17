@@ -6,7 +6,7 @@
  * ============================================================================ */
 "use strict";
 
-const BUILD_VERSION = "6bc722a5";
+const BUILD_VERSION = "e3540476";
 const SHELL_CACHE = "cet4-shell-v" + BUILD_VERSION;
 const AUDIO_CACHE = "cet4-audio-v1";
 const NETWORK_TIMEOUT_MS = 3000;
@@ -225,7 +225,10 @@ async function handleShellRequest(request, url) {
   const isBypassMeta = url.pathname.endsWith("/build-meta.json") && url.searchParams.has("t");
 
   try {
-    const netResp = await fetchWithTimeout(request, NETWORK_TIMEOUT_MS);
+    const fetchReq = request.mode === "navigate"
+      ? request
+      : new Request(request.url, { mode: "same-origin", credentials: "same-origin", cache: "no-cache" });
+    const netResp = await fetchWithTimeout(fetchReq, NETWORK_TIMEOUT_MS);
     if (netResp && netResp.ok) {
       if (!isBypassMeta) {
         try {
@@ -265,7 +268,7 @@ self.addEventListener("fetch", (event) => {
 
   // Never intercept /qr helper endpoint or explicit prefetch bypass requests
   if (url.pathname === "/qr") return;
-  if (req.headers.get("x-bypass-sw-cache") === "1") return;
+  if (req.headers.get("x-bypass-sw-cache") === "1" || url.searchParams.get("prefetch") === "1") return;
 
   if (/\/audio\/.+\.mp3$/i.test(url.pathname)) {
     const cleanUrl = url.origin + url.pathname;

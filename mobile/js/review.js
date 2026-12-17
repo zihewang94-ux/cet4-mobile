@@ -346,8 +346,9 @@
 
   function copyLightReport(poolData) {
     var fuzzyWords = [];
-    Object.keys(poolData.fuzzyMap).forEach(function (k) {
-      if (poolData.fuzzyMap[k]) fuzzyWords.push(k);
+    poolData.allPool.forEach(function (w) {
+      var k = App.normalizeWord(w.word).toLowerCase();
+      if (k && poolData.fuzzyMap[k]) fuzzyWords.push(w.word);
     });
     var text = App.buildLightReviewReportText({
       date: App.todayStr(),
@@ -356,17 +357,20 @@
       dueSections: poolData.dueSections,
       fuzzyWords: fuzzyWords
     });
-    App.saveReportToBox({
+    var saved = App.saveReportToBox({
       date: App.todayStr(),
       kind: "light_review",
       title: "艾宾浩斯轻复习 · 学习日 #" + state.targetDay,
       summary: "顽固 " + poolData.stubbornList.length + " 词 + 到期 " + poolData.dueSections.length + " 包",
       text: text,
-      copied: true
+      copied: false
     });
     App.copyTextWithFallback(
       text,
-      function () { App.showToast("📋 已复制轻复习打卡（已存报告箱）"); },
+      function () {
+        if (saved && saved.id) App.markReportsCopied([saved.id]);
+        App.showToast("📋 已复制轻复习打卡（已存报告箱）");
+      },
       function () { App.showToast("已写入历史报告箱，请到看板复制"); }
     );
   }
@@ -651,17 +655,24 @@
     var poolData = buildSectionsAndPool();
     var list = poolData.filteredPool;
     var cur = list[state.cardIdx];
+    var removedFromCurrentFilter = false;
     if (cur) {
       if (markAsFuzzy === true) {
         setFuzzyWord(cur.word, true);
         App.triggerHaptic(12);
       } else if (markAsFuzzy === false) {
+        if (state.filterMode === "fuzzy") removedFromCurrentFilter = true;
         setFuzzyWord(cur.word, false);
         App.triggerHaptic(8);
       }
     }
     state.flipped = false;
-    if (state.cardIdx + 1 >= listLen) {
+    if (removedFromCurrentFilter) {
+      var nextListAfterRemove = buildSectionsAndPool().filteredPool;
+      if (nextListAfterRemove.length === 0 || state.cardIdx >= nextListAfterRemove.length) {
+        state.completed = true;
+      }
+    } else if (state.cardIdx + 1 >= listLen) {
       state.completed = true;
     } else {
       state.cardIdx++;

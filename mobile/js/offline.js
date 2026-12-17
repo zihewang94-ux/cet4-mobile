@@ -20,6 +20,8 @@
     meta: null,
     downloading: false,
     cancelRequested: false,
+    preheatCancelled: false,
+    clearConfirmUntil: 0,
     dlDone: 0,
     dlTotal: 0,
     dlFailed: 0,
@@ -113,8 +115,30 @@
     notifyUiUpdate();
   }
 
-  function notifyUiUpdate() {
+  function patchDownloadProgressInPlace() {
+    var slot = document.getElementById("offlineCardSlot");
+    if (!slot) return false;
+    var countEl = slot.querySelector("#offCachedSummary");
+    var barEl = slot.querySelector("#offTotalBar");
+    var dlBarEl = slot.querySelector("#offDlBar");
+    var dlTxtEl = slot.querySelector("#offDlText");
+    if (!countEl || !barEl || !dlBarEl || !dlTxtEl) return false;
+
+    var pct = state.totalCount > 0 ? Math.round((state.cachedCount / state.totalCount) * 100) : 0;
+    var totalMb = state.totalBytes > 0 ? (state.totalBytes / (1024 * 1024)).toFixed(2) : "—";
+    var estCachedMb = state.totalCount > 0 && state.totalBytes > 0
+      ? ((state.totalBytes * (state.cachedCount / state.totalCount)) / (1024 * 1024)).toFixed(2)
+      : "0.00";
+    countEl.textContent = state.cachedCount + " / " + state.totalCount + "（约 " + estCachedMb + " / " + totalMb + " MB）";
+    barEl.style.width = pct + "%";
+    dlBarEl.style.width = (state.dlTotal > 0 ? Math.round((state.dlDone / state.dlTotal) * 100) : 100) + "%";
+    dlTxtEl.textContent = "正在下载 " + state.dlDone + " / " + state.dlTotal + (state.dlFailed ? "（失败 " + state.dlFailed + "）" : "");
+    return true;
+  }
+
+  function notifyUiUpdate(progressOnly) {
     if (App.getCurrentTab && App.getCurrentTab() === "dashboard" && App.modules.dashboard) {
+      if (progressOnly && patchDownloadProgressInPlace()) return;
       var slot = document.getElementById("offlineCardSlot");
       if (slot) {
         slot.innerHTML = renderOfflineCardHtml();
@@ -123,33 +147,48 @@
     }
   }
 
-  async function fetchWithTimeoutAndRetry(absUrl, timeoutMs, maxRetries) {
+  async function fetchAudioBlobWithRetry(absUrl, timeoutMs, maxRetries) {
     var lastErr = null;
+    var sep = absUrl.indexOf("?") === -1 ? "?" : "&";
+    var fetchUrl = absUrl + sep + "prefetch=1";
     for (var attempt = 0; attempt <= maxRetries; attempt++) {
       var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 12000) : null;
+      var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || 15000) : null;
       try {
-        var resp = await fetch(absUrl, {
+        var resp = await fetch(fetchUrl, {
           mode: "same-origin",
           cache: "no-store",
-          headers: { "X-Bypass-Sw-Cache": "1" },
           signal: ctrl ? ctrl.signal : undefined
         });
+        if (!resp || resp.status !== 200) {
+          throw new Error("HTTP " + (resp ? resp.status : "unknown"));
+        }
+        // Read full MP3 body BEFORE clearing timeout so stalled streams are caught & retried
+        var blob = await resp.blob();
         if (timer) clearTimeout(timer);
-        if (resp && resp.status === 200) return resp;
-        lastErr = new Error("HTTP " + (resp ? resp.status : "unknown"));
+        if (!blob || blob.size < 64) {
+          throw new Error("Empty audio body");
+        }
+        return new Response(blob, {
+          status: 200,
+          statusText: "OK",
+          headers: {
+            "Content-Type": resp.headers.get("Content-Type") || "audio/mpeg",
+            "Content-Length": String(blob.size)
+          }
+        });
       } catch (e) {
         if (timer) clearTimeout(timer);
         lastErr = e;
       }
       if (attempt < maxRetries) {
-        await new Promise(function (r) { setTimeout(r, 350 * (attempt + 1)); });
+        await new Promise(function (r) { setTimeout(r, 450 * (attempt + 1)); });
       }
     }
     throw lastErr || new Error("Fetch failed");
   }
 
-  async function fetchAndCacheAudioBatch(urls, concurrency, onStep) {
+  async function fetchAndCacheAudioBatch(urls, concurrency, onStep, shouldStopFn) {
     if (!("caches" in global)) {
       return { unsupported: true, already: 0, done: 0, failed: urls.length, pending: urls.length };
     }
@@ -188,12 +227,12 @@
 
     async function worker() {
       while (cursor < pending.length) {
-        if (state.cancelRequested) return;
+        if (typeof shouldStopFn === "function" && shouldStopFn()) return;
         var rel = pending[cursor++];
         var abs = toAbsUrl(rel);
         try {
-          var resp = await fetchWithTimeoutAndRetry(abs, 12000, 2);
-          await cache.put(abs, resp);
+          var cleanResp = await fetchAudioBlobWithRetry(abs, 15000, 3);
+          await cache.put(abs, cleanResp);
           done++;
         } catch (e) {
           failed++;
@@ -248,13 +287,17 @@
       });
     }
 
-    await fetchAndCacheAudioBatch(priorityUrls, 3);
-    await refreshCacheStats();
+    state.preheatCancelled = false;
+    await fetchAndCacheAudioBatch(priorityUrls, 2, null, function () {
+      return state.preheatCancelled || state.downloading;
+    });
+    if (!state.downloading) await refreshCacheStats();
   }
 
   async function startCacheAllAudio() {
     if (state.downloading) return;
     state.lastErrorText = "";
+    state.preheatCancelled = true;
 
     if (!("caches" in global)) {
       state.lastErrorText = global.isSecureContext === false
@@ -281,15 +324,20 @@
     state.dlDone = 0;
     state.dlTotal = allUrls.length;
     state.dlFailed = 0;
-    notifyUiUpdate();
+    notifyUiUpdate(false);
 
-    var res = await fetchAndCacheAudioBatch(allUrls, 6, function (finished, pendingTotal, failed, liveCachedCount) {
-      state.dlDone = finished;
-      state.dlTotal = pendingTotal;
-      state.dlFailed = failed;
-      if (typeof liveCachedCount === "number") state.cachedCount = liveCachedCount;
-      notifyUiUpdate();
-    });
+    var res = await fetchAndCacheAudioBatch(
+      allUrls,
+      4,
+      function (finished, pendingTotal, failed, liveCachedCount) {
+        state.dlDone = finished;
+        state.dlTotal = pendingTotal;
+        state.dlFailed = failed;
+        if (typeof liveCachedCount === "number") state.cachedCount = liveCachedCount;
+        notifyUiUpdate(true);
+      },
+      function () { return state.cancelRequested; }
+    );
 
     state.downloading = false;
     await refreshCacheStats();
@@ -314,6 +362,18 @@
       App.showToast("当前浏览器不支持离线缓存");
       return;
     }
+    if (state.downloading) {
+      App.showToast("请先暂停下载再清理缓存");
+      return;
+    }
+    var now = Date.now();
+    if (now > state.clearConfirmUntil) {
+      state.clearConfirmUntil = now + 4500;
+      notifyUiUpdate(false);
+      App.showToast("⚠️ 再次点击确认清理全部离线美音", 2600);
+      return;
+    }
+    state.clearConfirmUntil = 0;
     await global.caches.delete(AUDIO_CACHE);
     state.lastErrorText = "";
     await refreshCacheStats();
@@ -336,15 +396,17 @@
     if (state.swReg) {
       try { await state.swReg.update(); } catch (e) {}
     }
-    if (state.meta && remote.version && remote.version !== state.meta.version) {
+    var curVersion = state.meta && state.meta.version;
+    if (remote.version && (!curVersion || remote.version !== curVersion)) {
+      state.meta = remote;
       state.lastCheckedText = "发现新版本 [" + remote.version + "]（词库 " + (remote.wordbankUpdatedAt || "") + "）";
       if (state.waitingWorker) {
         state.waitingWorker.postMessage({ type: "SKIP_WAITING" });
       }
-      App.showToast("🎉 发现新版词库，即将刷新应用…", 1800);
-      setTimeout(function () { global.location.reload(); }, 1000);
+      App.showToast("🎉 发现新版词库，正在应用并刷新…", 2000);
+      setTimeout(function () { global.location.reload(); }, 1800);
     } else {
-      state.lastCheckedText = "已是最新版本" + (state.meta ? " [" + state.meta.version + "]" : "");
+      state.lastCheckedText = "已是最新版本" + (curVersion ? " [" + curVersion + "]" : "");
       App.showToast("✅ 已是最新词库");
       notifyUiUpdate();
     }
@@ -420,13 +482,15 @@
 
     var dlProgressHtml = state.downloading
       ? '<div style="display:flex;flex-direction:column;gap:6px;">' +
-          '<div class="progress-track"><div class="progress-fill" style="width:' + (state.dlTotal > 0 ? Math.round((state.dlDone / state.dlTotal) * 100) : 100) + '%;"></div></div>' +
-          '<div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);">' +
-            "<span>正在下载 " + state.dlDone + " / " + state.dlTotal + (state.dlFailed ? "（失败 " + state.dlFailed + "）" : "") + "</span>" +
+          '<div class="progress-track"><div class="progress-fill" id="offDlBar" style="width:' + (state.dlTotal > 0 ? Math.round((state.dlDone / state.dlTotal) * 100) : 100) + '%;"></div></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-secondary);">' +
+            '<span id="offDlText">正在下载 ' + state.dlDone + " / " + state.dlTotal + (state.dlFailed ? "（失败 " + state.dlFailed + "）" : "") + "</span>" +
             '<button type="button" class="btn btn-sm btn-danger-ghost" id="offCancelDlBtn" style="min-height:28px;padding:2px 8px;">暂停</button>' +
           "</div>" +
         "</div>"
       : "";
+
+    var confirmClearing = Date.now() < state.clearConfirmUntil;
 
     var envStatusHtml =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;font-size:0.72rem;">' +
@@ -450,9 +514,9 @@
         '<div class="detail-block">' +
           '<div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;">' +
             "<span>本地离线美音</span>" +
-            "<span>" + state.cachedCount + " / " + state.totalCount + "（约 " + estCachedMb + " / " + totalMb + " MB）</span>" +
+            '<span id="offCachedSummary">' + state.cachedCount + " / " + state.totalCount + "（约 " + estCachedMb + " / " + totalMb + " MB）</span>" +
           "</div>" +
-          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="progress-track"><div class="progress-fill" id="offTotalBar" style="width:' + pct + '%;"></div></div>' +
           dlProgressHtml +
         "</div>" +
         (state.lastCheckedText ? '<div style="font-size:0.78rem;color:var(--accent-text);">' + App.escapeHtml(state.lastCheckedText) + "</div>" : "") +
@@ -465,7 +529,7 @@
             (standalone ? "✅ 已装到桌面" : hasPrompt ? "📲 一键安装到桌面" : "📲 安装指引") +
           "</button>" +
         "</div>" +
-        '<button type="button" class="btn btn-sm btn-danger-ghost" id="offClearAudioBtn">🧹 清理离线音频缓存</button>' +
+        '<button type="button" class="btn btn-sm btn-danger-ghost" id="offClearAudioBtn">' + (confirmClearing ? "⚠️ 确认清理全部离线美音？" : "🧹 清理离线音频缓存") + "</button>" +
       "</div>"
     );
   }
@@ -495,6 +559,8 @@
       global.__deferredInstallPrompt = e;
       notifyUiUpdate();
     });
+    global.addEventListener("online", function () { notifyUiUpdate(false); });
+    global.addEventListener("offline", function () { notifyUiUpdate(false); });
 
     await loadBuildMeta(false);
     await refreshCacheStats();

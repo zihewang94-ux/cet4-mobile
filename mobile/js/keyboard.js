@@ -33,11 +33,34 @@
 
   var bsTimeout = null;
   var bsInterval = null;
+  var activePressedBtn = null;
   var viewportBound = false;
+  var globalReleaseBound = false;
+  var lastRenderedSig = "";
 
   function stopBackspaceRepeat() {
     if (bsTimeout) { clearTimeout(bsTimeout); bsTimeout = null; }
     if (bsInterval) { clearInterval(bsInterval); bsInterval = null; }
+  }
+
+  function releaseActiveKey() {
+    if (activePressedBtn) {
+      activePressedBtn.classList.remove("is-pressed");
+      activePressedBtn = null;
+    }
+    stopBackspaceRepeat();
+  }
+
+  function getRenderSignature() {
+    var target = String(curState.targetWord || "");
+    return [
+      curState.wordState,
+      curState.hasText ? "1" : "0",
+      curState.hintStage >= 2 ? "2" : "0",
+      curState.isLastWord ? "1" : "0",
+      target.indexOf("-") !== -1 ? "1" : "0",
+      target.indexOf("'") !== -1 ? "1" : "0"
+    ].join("|");
   }
 
   function buildBottomRow() {
@@ -61,6 +84,33 @@
     row.push({ action: "giveup", label: "不会", cls: "kb-fn", disabled: isChecked });
     row.push({ action: "submit", label: submitLabel, cls: "kb-submit" });
     return row;
+  }
+
+  function patchBottomRowInPlace() {
+    if (!containerEl) return false;
+    var target = String(curState.targetWord || "");
+    var needHyphen = target.indexOf("-") !== -1;
+    var needApos = target.indexOf("'") !== -1;
+    var hasHyphenBtn = !!containerEl.querySelector('[data-kb-char="-"]');
+    var hasAposBtn = !!containerEl.querySelector('[data-kb-char="\'"]');
+    if (needHyphen !== hasHyphenBtn || needApos !== hasAposBtn) return false;
+
+    var submitBtn = containerEl.querySelector('[data-kb-action="submit"]');
+    var hintBtn = containerEl.querySelector('[data-kb-action="hint"]');
+    var giveUpBtn = containerEl.querySelector('[data-kb-action="giveup"]');
+    if (!submitBtn || !hintBtn || !giveUpBtn) return false;
+
+    var isChecked = curState.wordState !== "typing";
+    var submitLabel = "✓ 确认";
+    if (curState.wordState === "checked_correct") {
+      submitLabel = curState.isLastWord ? "看报告 →" : "下一词 →";
+    } else if (curState.wordState === "checked_wrong") {
+      submitLabel = curState.hasText ? "✓ 再试" : (curState.isLastWord ? "看报告 →" : "下一词 →");
+    }
+    submitBtn.textContent = submitLabel;
+    hintBtn.disabled = isChecked || curState.hintStage >= 2;
+    giveUpBtn.disabled = isChecked;
+    return true;
   }
 
   function render() {
@@ -92,6 +142,7 @@
 
     html += "</div>";
     containerEl.innerHTML = html;
+    lastRenderedSig = getRenderSignature();
   }
 
   function handleAction(action) {
@@ -113,11 +164,20 @@
   }
 
   function bindEvents(el) {
+    if (!globalReleaseBound) {
+      globalReleaseBound = true;
+      global.addEventListener("pointerup", releaseActiveKey);
+      global.addEventListener("pointercancel", releaseActiveKey);
+      global.addEventListener("blur", releaseActiveKey);
+    }
+
     el.addEventListener("pointerdown", function (e) {
       var btn = e.target.closest(".kb-key");
       if (!btn || btn.disabled) return;
       e.preventDefault();
 
+      releaseActiveKey();
+      activePressedBtn = btn;
       btn.classList.add("is-pressed");
       App.triggerHaptic(8);
 
@@ -137,18 +197,6 @@
           }, 380);
         }
       }
-
-      function clearPress() {
-        btn.classList.remove("is-pressed");
-        if (action === "backspace") stopBackspaceRepeat();
-        btn.removeEventListener("pointerup", clearPress);
-        btn.removeEventListener("pointercancel", clearPress);
-        btn.removeEventListener("pointerleave", clearPress);
-      }
-
-      btn.addEventListener("pointerup", clearPress);
-      btn.addEventListener("pointercancel", clearPress);
-      btn.addEventListener("pointerleave", clearPress);
     });
 
     // Prevent click fallback from firing twice after pointerdown
@@ -173,6 +221,7 @@
   }
 
   function mount(el, cbs) {
+    var needInitialRender = containerEl !== el || !el || !el.querySelector(".kb-wrap");
     containerEl = el;
     callbacks = cbs || {};
     if (containerEl && !containerEl.__kbBound) {
@@ -180,12 +229,20 @@
       bindEvents(containerEl);
     }
     bindVisualViewport();
-    render();
+    if (needInitialRender) render();
   }
 
   function updateState(nextState) {
     curState = Object.assign({}, curState, nextState || {});
-    render();
+    var sig = getRenderSignature();
+    if (sig === lastRenderedSig && containerEl && containerEl.querySelector(".kb-wrap")) {
+      return;
+    }
+    if (!patchBottomRowInPlace()) {
+      render();
+    } else {
+      lastRenderedSig = sig;
+    }
   }
 
   function show() {
@@ -193,7 +250,7 @@
   }
 
   function hide() {
-    stopBackspaceRepeat();
+    releaseActiveKey();
     if (containerEl) containerEl.classList.add("hidden");
   }
 

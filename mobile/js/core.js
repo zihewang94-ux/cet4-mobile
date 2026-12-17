@@ -927,7 +927,10 @@
             pos: wordObj.pos || wbEntry.pos || (existing && existing.pos) || "",
             meaning: wordObj.meaning || wbEntry.meaning || (existing && existing.meaning) || "",
             collocation: wordObj.collocation || wbEntry.collocation || (existing && existing.collocation) || "",
+            collocationZh: wordObj.collocationZh || wbEntry.collocationZh || (existing && existing.collocationZh) || "",
             cloze: wordObj.cloze || wbEntry.cloze || (existing && existing.cloze) || "",
+            clozeZh: wordObj.clozeZh || wbEntry.clozeZh || (existing && existing.clozeZh) || "",
+            note: wordObj.note || wbEntry.note || (existing && existing.note) || "",
             wrongHistory: mergedHist,
             wrongCount: existing ? existing.wrongCount || 0 : 0,
             assistCount: existing ? existing.assistCount || 0 : 0,
@@ -953,7 +956,10 @@
         pos: wordObj.pos || (wbEntry && wbEntry.pos) || (existing && existing.pos) || "",
         meaning: wordObj.meaning || (wbEntry && wbEntry.meaning) || (existing && existing.meaning) || "",
         collocation: wordObj.collocation || (wbEntry && wbEntry.collocation) || (existing && existing.collocation) || "",
+        collocationZh: wordObj.collocationZh || (wbEntry && wbEntry.collocationZh) || (existing && existing.collocationZh) || "",
         cloze: wordObj.cloze || (wbEntry && wbEntry.cloze) || (existing && existing.cloze) || "",
+        clozeZh: wordObj.clozeZh || (wbEntry && wbEntry.clozeZh) || (existing && existing.clozeZh) || "",
+        note: wordObj.note || (wbEntry && wbEntry.note) || (existing && existing.note) || "",
         wrongHistory: mergedHist,
         wrongCount: existing ? existing.wrongCount || 0 : 0,
         assistCount: existing ? existing.assistCount || 0 : 0,
@@ -1265,6 +1271,8 @@
       if (meta) meta.setAttribute("content", t === "dark" ? "#161513" : "#f6f2ea");
       var btn = document.getElementById("themeToggleBtn");
       if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+      var dashBtn = document.getElementById("dashThemeBtn");
+      if (dashBtn) dashBtn.textContent = t === "dark" ? "☀️ 切暖纸浅色" : "🌙 切护眼暗色";
     }
     var dStore = loadDictStore();
     if (dStore.prefs.theme !== t) {

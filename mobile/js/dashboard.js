@@ -12,8 +12,16 @@
   var App = global.MobileApp;
 
   var state = {
-    selectedReportIds: {}
+    selectedReportIds: {},
+    clearReportConfirmUntil: 0
   };
+
+  function fmtEbbBadge(raw) {
+    var s = String(raw || "");
+    if (s.indexOf("✅") !== -1) return "✅";
+    if (s.indexOf("↩") !== -1) return "↩";
+    return s || "—";
+  }
 
   function renderStatusSection() {
     var st = global.STUDY_STATUS;
@@ -70,9 +78,9 @@
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--border);font-size:0.78rem;">' +
             '<div><strong>' + App.escapeHtml(d.deck) + '</strong> <span style="color:var(--text-muted);">(#' + d.learnedOnDay + ")</span></div>" +
             '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">' +
-              '<span class="badge">+1: ' + App.escapeHtml(String(nd.p1 || "").indexOf("✅") !== -1 ? "✅" : String(nd.p1 || "").indexOf("↩") !== -1 ? "↩" : String(nd.p1 || "—")) + "</span>" +
-              '<span class="badge">+2: ' + App.escapeHtml(String(nd.p2 || "").indexOf("✅") !== -1 ? "✅" : String(nd.p2 || "—")) + "</span>" +
-              '<span class="badge">+4: ' + App.escapeHtml(String(nd.p4 || "").indexOf("✅") !== -1 ? "✅" : String(nd.p4 || "—")) + "</span>" +
+              '<span class="badge">+1: ' + App.escapeHtml(fmtEbbBadge(nd.p1)) + "</span>" +
+              '<span class="badge">+2: ' + App.escapeHtml(fmtEbbBadge(nd.p2)) + "</span>" +
+              '<span class="badge">+4: ' + App.escapeHtml(fmtEbbBadge(nd.p4)) + "</span>" +
             "</div>" +
           "</div>"
         );
@@ -158,11 +166,12 @@
           })
           .join("");
 
+    var confirmClearRpt = Date.now() < state.clearReportConfirmUntil;
     return (
       '<div class="card" style="display:flex;flex-direction:column;gap:10px;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
           "<strong>📜 历史报告箱（" + list.length + " / 30）</strong>" +
-          (list.length > 0 ? '<button type="button" class="btn btn-sm btn-danger-ghost" id="rptClearAllBtn">清空</button>' : "") +
+          (list.length > 0 ? '<button type="button" class="btn btn-sm btn-danger-ghost" id="rptClearAllBtn">' + (confirmClearRpt ? "⚠️ 确认清空？" : "清空") + "</button>" : "") +
         "</div>" +
         (list.length > 0
           ? '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -268,6 +277,14 @@
     var clearBtn = root.querySelector("#rptClearAllBtn");
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
+        var now = Date.now();
+        if (now > state.clearReportConfirmUntil) {
+          state.clearReportConfirmUntil = now + 4500;
+          render();
+          App.showToast("⚠️ 再次点击确认清空全部历史报告", 2500);
+          return;
+        }
+        state.clearReportConfirmUntil = 0;
         state.selectedReportIds = {};
         App.clearReportBox();
         render();

@@ -297,15 +297,21 @@
   function updateSpellInputDom() {
     var slotText = document.getElementById("spellSlotText");
     var countEl = document.getElementById("spellLenBadge");
+    var clearBtn = document.getElementById("clearSpellBtn");
+    var ph = state.wordState === "checked_wrong" ? "重新拼写巩固，或点右下角下一词 →" : "听美音后点击下方字母拼写…";
     if (slotText) {
       if (state.inputDraft) {
         slotText.innerHTML = App.escapeHtml(state.inputDraft) + '<span class="spell-cursor"></span>';
       } else {
-        slotText.innerHTML = '<span class="spell-placeholder">听美音后点击下方字母拼写…</span><span class="spell-cursor"></span>';
+        slotText.innerHTML = '<span class="spell-placeholder">' + ph + '</span><span class="spell-cursor"></span>';
       }
     }
     if (countEl) {
       countEl.textContent = state.inputDraft.length ? state.inputDraft.length + " 字符" : "";
+    }
+    if (clearBtn) {
+      if (state.inputDraft && state.wordState !== "checked_correct") clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
     }
     if (App.loadMobilePrefs().keyboardMode === "builtin") {
       var curItem = state.activeWords[state.currentIndex] || {};
@@ -652,13 +658,19 @@
           s.prefs.showCloze = !s.prefs.showCloze;
           App.saveDictStore(s);
           openSettingsSheet();
+          render();
         });
         bodyEl.querySelector("#setShuffleBtn").addEventListener("click", function () {
           var s = App.loadDictStore();
           s.prefs.shuffle = !s.prefs.shuffle;
           App.saveDictStore(s);
-          App.closeSheet();
-          startSession({ scopeId: state.scopeId, groupIdx: state.groupIdx });
+          if (state.phase === "practice" && state.mode !== "preview" && state.results.length > 0) {
+            openSettingsSheet();
+            App.showToast("已保存乱序设置，下一轮听写生效");
+          } else {
+            App.closeSheet();
+            startSession({ scopeId: state.scopeId, groupIdx: state.groupIdx });
+          }
         });
         bodyEl.querySelector("#setHapticBtn").addEventListener("click", function () {
           var p = App.loadMobilePrefs();
@@ -854,17 +866,32 @@
     if (mp.keyboardMode === "builtin") {
       var slotCls = "spell-slot" + (state.wordState === "checked_correct" ? " state-correct" : state.wordState === "checked_wrong" ? " state-wrong" : "");
       var shownVal = state.wordState === "checked_correct" ? item.word : state.inputDraft;
+      var showClear = !!(shownVal && state.wordState !== "checked_correct");
       inputAreaHtml =
         '<div class="' + slotCls + '">' +
           '<div class="spell-slot-text" id="spellSlotText">' +
             (shownVal ? App.escapeHtml(shownVal) + (state.wordState !== "checked_correct" ? '<span class="spell-cursor"></span>' : "") : '<span class="spell-placeholder">' + (state.wordState === "checked_wrong" ? "重新拼写巩固，或点右下角下一词 →" : "听美音后点击下方字母拼写…") + '</span><span class="spell-cursor"></span>') +
           "</div>" +
-          '<span id="spellLenBadge" style="font-size:0.74rem;color:var(--text-muted);flex-shrink:0;">' + (shownVal && state.wordState !== "checked_correct" ? shownVal.length + " 字符" : "") + "</span>" +
-          (shownVal && state.wordState !== "checked_correct" ? '<button type="button" class="icon-btn" id="clearSpellBtn" style="min-width:34px;min-height:34px;" aria-label="清空">✕</button>' : "") +
+          '<span id="spellLenBadge" style="font-size:0.74rem;color:var(--text-muted);flex-shrink:0;">' + (showClear ? shownVal.length + " 字符" : "") + "</span>" +
+          '<button type="button" class="icon-btn' + (showClear ? "" : " hidden") + '" id="clearSpellBtn" style="min-width:34px;min-height:34px;" aria-label="清空">✕</button>' +
         "</div>";
     } else {
       var sysCls = "spell-sys-input" + (state.wordState === "checked_correct" ? " state-correct" : state.wordState === "checked_wrong" ? " state-wrong" : "");
       var sysVal = state.wordState === "checked_correct" ? item.word : state.inputDraft;
+      var sysBtnsHtml = "";
+      if (!isChecked) {
+        sysBtnsHtml =
+          '<button type="button" class="btn btn-warn btn-sm" id="sysHintBtn"' + (state.hintStage >= 2 ? " disabled" : "") + ">💡 提示</button>" +
+          '<button type="button" class="btn btn-sm" id="sysGiveUpBtn">不会</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="sysSubmitBtn">✓ 检查拼写</button>';
+      } else if (state.wordState === "checked_wrong") {
+        sysBtnsHtml =
+          '<button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="sysRetryBtn">✓ 再试巩固</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="sysNextBtn">' + (idx + 1 >= total ? "查看报告 →" : "下一词 →") + "</button>";
+      } else {
+        sysBtnsHtml =
+          '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="sysNextBtn">' + (idx + 1 >= total ? "查看报告 →" : "下一词 →") + "</button>";
+      }
       inputAreaHtml =
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;">' +
@@ -873,14 +900,8 @@
           "</div>" +
           '<input type="text" id="sysSpellInput" class="' + sysCls + '" value="' + App.escapeHtml(sysVal) + '" ' +
             (state.wordState === "checked_correct" ? "readonly " : "") +
-            'placeholder="输入英文拼写" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" inputmode="latin" />' +
-          '<div style="display:flex;gap:8px;">' +
-            (!isChecked
-              ? '<button type="button" class="btn btn-warn btn-sm" id="sysHintBtn"' + (state.hintStage >= 2 ? " disabled" : "") + ">💡 提示</button>" +
-                '<button type="button" class="btn btn-sm" id="sysGiveUpBtn">不会</button>' +
-                '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="sysSubmitBtn">✓ 检查拼写</button>'
-              : '<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="sysNextBtn">' + (idx + 1 >= total ? "查看报告 →" : "下一词 →") + "</button>") +
-          "</div>" +
+            'placeholder="' + (state.wordState === "checked_wrong" ? "可重拼巩固，或直接点下一词" : "输入英文拼写") + '" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" inputmode="latin" />' +
+          '<div style="display:flex;gap:8px;">' + sysBtnsHtml + "</div>" +
         "</div>";
     }
 
@@ -1174,6 +1195,8 @@
       if (sysGiveUp) sysGiveUp.addEventListener("click", function () { submitSpelling(true); });
       var sysSub = root.querySelector("#sysSubmitBtn");
       if (sysSub) sysSub.addEventListener("click", function () { submitSpelling(false); });
+      var sysRetry = root.querySelector("#sysRetryBtn");
+      if (sysRetry) sysRetry.addEventListener("click", function () { submitSpelling(false); });
       var sysNext = root.querySelector("#sysNextBtn");
       if (sysNext) sysNext.addEventListener("click", advanceToNextWord);
       return;
@@ -1201,11 +1224,14 @@
     var copyBtn = root.querySelector("#sumCopyReportBtn");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        var txt = saveOrUpdateReportInBox(true);
+        var txt = saveOrUpdateReportInBox(false);
         App.copyTextWithFallback(
           txt,
-          function () { App.showToast("📋 报告已复制，直接发给 AI 记档"); },
-          function () { App.showToast("已选中或存至报告箱，请手动复制"); }
+          function () {
+            if (state.sessionReportId) App.markReportsCopied([state.sessionReportId]);
+            App.showToast("📋 报告已复制，直接发给 AI 记档");
+          },
+          function () { App.showToast("复制受限，可长按上方文本框或去报告箱复制"); }
         );
       });
     }
@@ -1257,12 +1283,40 @@
     });
   }
 
+  function doExitToPreview() {
+    if (global.StudyAudio) global.StudyAudio.stop();
+    state.isMiniDrill = false;
+    state.mode = "preview";
+    startSession({ scopeId: state.scopeId, groupIdx: state.groupIdx });
+  }
+
   function exitImmersive() {
     if (state.phase === "practice" && state.mode !== "preview") {
-      if (global.StudyAudio) global.StudyAudio.stop();
-      state.mode = "preview";
-      state.phase = "practice";
-      render();
+      if (state.results.length > 0) {
+        App.openSheet({
+          titleHtml: "<span>⏸ 离开当前听写？</span>",
+          bodyHtml:
+            '<div style="font-size:0.88rem;color:var(--text-secondary);">本轮已完成 <strong>' + state.results.length + " / " + state.activeWords.length + "</strong> 词，请选择处理方式：</div>" +
+            '<button type="button" class="btn btn-primary btn-block" id="exitSettleBtn">📋 结算已答 ' + state.results.length + " 词并生成报告</button>" +
+            '<button type="button" class="btn btn-danger-ghost btn-block" id="exitDiscardBtn">🚪 不结算，直接回到预习</button>' +
+            '<button type="button" class="btn btn-block" id="exitContinueBtn">🎧 继续听写</button>',
+          onMount: function (bodyEl) {
+            bodyEl.querySelector("#exitSettleBtn").addEventListener("click", function () {
+              App.closeSheet();
+              finishRound();
+            });
+            bodyEl.querySelector("#exitDiscardBtn").addEventListener("click", function () {
+              App.closeSheet();
+              doExitToPreview();
+            });
+            bodyEl.querySelector("#exitContinueBtn").addEventListener("click", function () {
+              App.closeSheet();
+            });
+          }
+        });
+        return;
+      }
+      doExitToPreview();
     }
   }
 

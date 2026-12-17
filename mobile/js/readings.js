@@ -17,6 +17,8 @@
     activeTrackId: "",
     activeTrackTitle: "",
     activeTrackUrl: "",
+    activeFallbackText: "",
+    ttsTrackId: "",
     rate: 0.9,
     isPlaying: false,
     currentTime: 0,
@@ -45,15 +47,29 @@
   }
 
   function stopLongAudio() {
-    if (longAudio && !longAudio.paused) {
-      try { longAudio.pause(); } catch (e) {}
+    if (longAudio) {
+      longAudio.onerror = null;
+      if (!longAudio.paused) {
+        try { longAudio.pause(); } catch (e) {}
+      }
     }
     state.isPlaying = false;
+    state.ttsTrackId = "";
     try {
-      if (global.speechSynthesis && global.speechSynthesis.speaking) {
+      if (global.speechSynthesis && (global.speechSynthesis.speaking || global.speechSynthesis.pending)) {
         global.speechSynthesis.cancel();
       }
     } catch (e) {}
+  }
+
+  function resetTrackSelection() {
+    stopLongAudio();
+    state.activeTrackId = "";
+    state.activeTrackTitle = "";
+    state.activeTrackUrl = "";
+    state.activeFallbackText = "";
+    state.currentTime = 0;
+    state.duration = 0;
   }
 
   function updateMediaSessionForTrack(title) {
@@ -75,36 +91,73 @@
     } catch (e) {}
   }
 
-  function playTrack(trackId, title, url) {
-    if (!longAudio || !url) return;
+  function playTrack(trackId, title, url, fallbackText) {
     if (global.StudyAudio) global.StudyAudio.stop();
 
-    if (state.activeTrackId === trackId && longAudio.src && longAudio.src.indexOf(url) !== -1) {
+    // If currently speaking this same track via TTS fallback, clicking toggles stop
+    if (state.ttsTrackId && state.ttsTrackId === trackId) {
+      stopLongAudio();
+      syncPlayerUi();
+      return;
+    }
+
+    if (!longAudio || !url) {
+      speakTextFallback(trackId, fallbackText);
+      return;
+    }
+
+    // Cancel any leftover TTS before playing MP3
+    if (state.ttsTrackId) {
+      try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
+      state.ttsTrackId = "";
+    }
+
+    if (state.activeTrackId === trackId && longAudio.src && longAudio.src.indexOf(url) !== -1 && !longAudio.error) {
       if (longAudio.paused) {
         applyLongAudioRate();
-        longAudio.play().catch(function () { App.showToast("音频加载失败，请确认网络或离线缓存"); });
+        longAudio.play().catch(function () {
+          if (fallbackText) speakTextFallback(trackId, fallbackText);
+          else App.showToast("音频加载失败，请确认网络或离线缓存");
+        });
       } else {
         longAudio.pause();
       }
       return;
     }
 
+    var fellBack = false;
+    function triggerFallback() {
+      if (fellBack) return;
+      fellBack = true;
+      longAudio.onerror = null;
+      if (fallbackText) {
+        speakTextFallback(trackId, fallbackText);
+      } else {
+        state.isPlaying = false;
+        syncPlayerUi();
+        App.showToast("无法播放音频，离线时请先缓存美音");
+      }
+    }
+
     state.activeTrackId = trackId;
     state.activeTrackTitle = title;
     state.activeTrackUrl = url;
+    state.activeFallbackText = fallbackText || "";
     state.currentTime = 0;
     state.duration = 0;
+    longAudio.onerror = triggerFallback;
     longAudio.src = url;
     applyLongAudioRate();
     updateMediaSessionForTrack(title);
-    longAudio.play().catch(function () {
-      App.showToast("无法播放音频，离线时请先缓存美音");
-    });
+    longAudio.play().catch(triggerFallback);
     syncPlayerUi();
   }
 
-  function speakTextFallback(txt) {
+  function speakTextFallback(trackId, txt) {
     if (!global.speechSynthesis || !txt) {
+      state.isPlaying = false;
+      state.ttsTrackId = "";
+      syncPlayerUi();
       App.showToast("离线音频未缓存且系统语音不可用");
       return;
     }
@@ -113,9 +166,25 @@
       var u = new global.SpeechSynthesisUtterance(txt);
       u.lang = "en-US";
       u.rate = state.rate || 0.9;
+      state.activeTrackId = trackId || state.activeTrackId;
+      state.ttsTrackId = trackId || "tts";
+      state.isPlaying = true;
+      syncPlayerUi();
+      u.onend = function () {
+        if (state.ttsTrackId === (trackId || "tts")) {
+          state.ttsTrackId = "";
+          state.isPlaying = false;
+          syncPlayerUi();
+        }
+      };
+      u.onerror = u.onend;
       global.speechSynthesis.speak(u);
       App.showToast("未缓存 MP3，已切换系统美音朗读");
-    } catch (e) {}
+    } catch (e) {
+      state.ttsTrackId = "";
+      state.isPlaying = false;
+      syncPlayerUi();
+    }
   }
 
   function bindLongAudioEvents() {
@@ -244,24 +313,29 @@
     });
     var formMap = App.buildFormToBaseMap(allTargetWords);
 
+    var fullFallbackText = (cyc.acts || [])
+      .map(function (a) { return (a.paragraphs || []).map(function (p) { return p.en || ""; }).join(" "); })
+      .join(" ");
     var fullUrl = storyUrls[cyc.fullAudioId] || "";
     if (!state.activeTrackId && fullUrl) {
       state.activeTrackId = cyc.fullAudioId;
       state.activeTrackTitle = cyc.id + " 整篇总课文";
       state.activeTrackUrl = fullUrl;
+      state.activeFallbackText = fullFallbackText;
     }
 
     var trackBtns = [];
     if (fullUrl) {
       trackBtns.push(
-        '<button type="button" class="pill-btn' + (state.activeTrackId === cyc.fullAudioId ? " active" : "") + '" data-track-id="' + App.escapeHtml(cyc.fullAudioId) + '" data-track-title="' + App.escapeHtml(cyc.id + " 整篇") + '" data-track-url="' + App.escapeHtml(fullUrl) + '">🎧 整篇连播</button>'
+        '<button type="button" class="pill-btn' + (state.activeTrackId === cyc.fullAudioId ? " active" : "") + '" data-track-id="' + App.escapeHtml(cyc.fullAudioId) + '" data-track-title="' + App.escapeHtml(cyc.id + " 整篇") + '" data-track-url="' + App.escapeHtml(fullUrl) + '" data-track-text="' + App.escapeHtml(fullFallbackText) + '">🎧 整篇连播</button>'
       );
     }
     (cyc.acts || []).forEach(function (a) {
       var u = storyUrls[a.audioId] || "";
+      var actTxt = (a.paragraphs || []).map(function (p) { return p.en || ""; }).join(" ");
       if (u) {
         trackBtns.push(
-          '<button type="button" class="pill-btn' + (state.activeTrackId === a.audioId ? " active" : "") + '" data-track-id="' + App.escapeHtml(a.audioId) + '" data-track-title="' + App.escapeHtml("第 " + a.act + " 幕 · " + a.titleZh) + '" data-track-url="' + App.escapeHtml(u) + '">第 ' + a.act + " 幕</button>"
+          '<button type="button" class="pill-btn' + (state.activeTrackId === a.audioId ? " active" : "") + '" data-track-id="' + App.escapeHtml(a.audioId) + '" data-track-title="' + App.escapeHtml("第 " + a.act + " 幕 · " + a.titleZh) + '" data-track-url="' + App.escapeHtml(u) + '" data-track-text="' + App.escapeHtml(actTxt) + '">第 ' + a.act + " 幕</button>"
         );
       }
     });
@@ -394,10 +468,10 @@
             var qtKey = deck.deckId + ":" + grp.index + ":" + qIdx;
             var isRev = !!state.revealedQuickTests[qtKey];
             return (
-              '<div class="quick-test-item" data-qt-key="' + App.escapeHtml(qtKey) + '">' +
+              '<div class="quick-test-item" data-qt-key="' + App.escapeHtml(qtKey) + '" data-qt-tip="' + App.escapeHtml(qt.tip || "") + '">' +
                 '<div style="font-weight:600;font-size:0.86rem;">' + (qIdx + 1) + ". " + App.escapeHtml(qt.zh) + "</div>" +
                 '<div style="font-family:var(--font-mono);font-size:0.86rem;color:var(--accent-text);margin-top:3px;">' + App.escapeHtml(qt.pattern) + "</div>" +
-                (qt.tip ? '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:3px;">' + (isRev ? "💡 " + App.formatInlineMd(qt.tip) : "👆 点一下看拼写提示") + "</div>" : "") +
+                (qt.tip ? '<div class="qt-tip-line" style="font-size:0.76rem;color:var(--text-muted);margin-top:3px;">' + (isRev ? "💡 " + App.formatInlineMd(qt.tip) : "👆 点一下看拼写提示") + "</div>" : "") +
               "</div>"
             );
           })
@@ -477,9 +551,8 @@
   function bindEvents(root, masterMap) {
     root.querySelectorAll("[data-read-sub]").forEach(function (b) {
       b.addEventListener("click", function () {
-        stopLongAudio();
+        resetTrackSelection();
         state.subTab = b.getAttribute("data-read-sub");
-        state.activeTrackId = "";
         render();
       });
     });
@@ -500,9 +573,8 @@
       var cycSel = root.querySelector("#storyCycleSel");
       if (cycSel) {
         cycSel.addEventListener("change", function () {
-          stopLongAudio();
+          resetTrackSelection();
           state.cycleIdx = Number(cycSel.value) || 0;
-          state.activeTrackId = "";
           render();
         });
       }
@@ -518,11 +590,11 @@
       var playBtn = root.querySelector("#longAudioPlayBtn");
       if (playBtn) {
         playBtn.addEventListener("click", function () {
-          if (!state.activeTrackUrl) {
+          if (!state.activeTrackUrl && !state.activeFallbackText) {
             App.showToast("当前周期暂无音频文件");
             return;
           }
-          playTrack(state.activeTrackId, state.activeTrackTitle, state.activeTrackUrl);
+          playTrack(state.activeTrackId, state.activeTrackTitle, state.activeTrackUrl, state.activeFallbackText);
         });
       }
       var rateBtn = root.querySelector("#longAudioRateBtn");
@@ -547,7 +619,8 @@
           playTrack(
             b.getAttribute("data-track-id"),
             b.getAttribute("data-track-title"),
-            b.getAttribute("data-track-url")
+            b.getAttribute("data-track-url"),
+            b.getAttribute("data-track-text")
           );
         });
       });
@@ -555,7 +628,7 @@
       var dSel = root.querySelector("#dailyDeckSel");
       if (dSel) {
         dSel.addEventListener("change", function () {
-          stopLongAudio();
+          resetTrackSelection();
           state.dailyDeckIdx = Number(dSel.value) || 0;
           render();
         });
@@ -575,22 +648,20 @@
           var url = b.getAttribute("data-daily-url");
           var title = b.getAttribute("data-daily-title");
           var txt = b.getAttribute("data-daily-text");
-          if (url) {
-            longAudio.onerror = function () {
-              longAudio.onerror = null;
-              speakTextFallback(txt);
-            };
-            playTrack(aid, title, url);
-          } else {
-            speakTextFallback(txt);
-          }
+          playTrack(aid, title, url, txt);
         });
       });
       root.querySelectorAll("[data-qt-key]").forEach(function (item) {
         item.addEventListener("click", function () {
           var k = item.getAttribute("data-qt-key");
+          var tipRaw = item.getAttribute("data-qt-tip") || "";
           state.revealedQuickTests[k] = !state.revealedQuickTests[k];
-          render();
+          var tipEl = item.querySelector(".qt-tip-line");
+          if (tipEl && tipRaw) {
+            tipEl.innerHTML = state.revealedQuickTests[k]
+              ? "💡 " + App.formatInlineMd(tipRaw)
+              : "👆 点一下看拼写提示";
+          }
         });
       });
       root.querySelectorAll("[data-daily-dict]").forEach(function (b) {
