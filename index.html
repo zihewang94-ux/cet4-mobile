@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f2ea" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>四级美音复习与听写 · 手机端</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./mobile/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./mobile/icons/icon-192.png" />
+  <link rel="stylesheet" href="./mobile/app.css" />
+</head>
+<body>
+  <div class="app-root" id="appRoot">
+    <!-- Top Header -->
+    <header class="top-header" id="topHeader">
+      <div class="top-left" id="topLeft">
+        <button type="button" class="exit-pill hidden" id="exitImmersiveBtn">← 退出</button>
+        <div class="top-brand" id="topBrand">
+          <span class="top-title" id="topTitle">🎧 听写自测</span>
+          <span class="top-pill" id="topCyclePill">Cycle 02</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="net-pill" id="netStatusPill" title="网络与离线缓存状态">🟢 在线</button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切换护眼深色模式" title="切换护眼主题">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Tab Viewport -->
+    <main class="tab-viewport" id="tabViewport">
+      <section id="tab-dictation" class="tab-panel active" aria-label="听写自测"></section>
+      <section id="tab-review" class="tab-panel hidden" aria-label="今日复习"></section>
+      <section id="tab-readings" class="tab-panel hidden" aria-label="课文精读"></section>
+      <section id="tab-dashboard" class="tab-panel hidden" aria-label="进度看板"></section>
+    </main>
+
+    <!-- Sticky Mini Player (Review Auto-play) -->
+    <div id="miniPlayerSlot" class="mini-player-slot hidden"></div>
+
+    <!-- Built-in Spoiler-Free Keyboard Dock (Immersive Dictation) -->
+    <div id="keyboardDock" class="keyboard-dock hidden"></div>
+
+    <!-- Bottom 4-Tab Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="底部主导航">
+      <button type="button" class="nav-btn active" data-tab="dictation">
+        <span class="nav-icon">🎧</span>
+        <span class="nav-label">听写自测</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="review">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">今日复习</span>
+        <span class="nav-badge hidden" id="navBadgeReview"></span>
+      </button>
+      <button type="button" class="nav-icon-wrap nav-btn" data-tab="readings">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">课文精读</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">进度看板</span>
+        <span class="nav-badge hidden" id="navBadgeReport"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle-area" id="sheetHandleArea">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="sheet-header" id="sheetHeader">
+        <div class="sheet-title" id="sheetTitle">详情</div>
+        <button type="button" class="icon-btn" id="sheetCloseBtn" aria-label="关闭抽屉">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+      <div class="sheet-footer hidden" id="sheetFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Shared Offline Data & Audio Engine (Root of mobile-dist) -->
+  <script src="./wordbank.js"></script>
+  <script src="./status.js"></script>
+  <script src="./cycle-stories.js"></script>
+  <script src="./daily-readings.js"></script>
+  <script src="./audio-manifest.js"></script>
+  <script src="./audio-engine.js"></script>
+
+  <!-- Mobile App Modules -->
+  <script src="./mobile/js/core.js"></script>
+  <script src="./mobile/js/keyboard.js"></script>
+  <script src="./mobile/js/review.js"></script>
+  <script src="./mobile/js/dictation.js"></script>
+  <script src="./mobile/js/readings.js"></script>
+  <script src="./mobile/js/dashboard.js"></script>
+  <script src="./mobile/js/offline.js"></script>
+  <script src="./mobile/js/app.js"></script>
+</body>
+</html>
