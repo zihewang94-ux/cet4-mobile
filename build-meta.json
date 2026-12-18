@@ -1,8 +1,8 @@
 {
-  "version": "e3540476",
-  "builtAt": "2026-12-17T11:31:55.860Z",
-  "wordbankUpdatedAt": "2026-12-17",
-  "statusUpdatedAt": "2026-12-17",
+  "version": "58e842b1",
+  "builtAt": "2026-12-18T12:29:27.005Z",
+  "wordbankUpdatedAt": "2026-12-18",
+  "statusUpdatedAt": "2026-12-18",
   "shellFiles": [
     "./",
     "./index.html",

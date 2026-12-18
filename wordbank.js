@@ -3,24 +3,11 @@
 // 词条字段：word, ipa, syllables, hint, pos, meaning, collocation, collocationZh, cloze, clozeZh, note
 
 window.WORDBANK = {
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-18",
   stubbornWords: [
-    { word: "opportunity", streak: 0, wrongHistory: ["opportunnity"], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-16" },
-    { word: "forbid", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-10", lastPassedAt: "2026-12-17" },
-    { word: "patient", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-11", lastPassedAt: "2026-12-17" },
-    { word: "smell", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-12", lastPassedAt: "2026-12-17" },
-    { word: "hole", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-12", lastPassedAt: "2026-12-17" },
-    { word: "event", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "announce", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "option", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "special", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "mention", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "provide", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "especially", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-13", lastPassedAt: "2026-12-17" },
-    { word: "skill", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-14", lastPassedAt: "2026-12-17" },
-    { word: "otherwise", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-14", lastPassedAt: "2026-12-17" },
-    { word: "issue", streak: 0, wrongHistory: [], lastMissedAt: "2026-12-17", lastPassedAt: "" },
-    { word: "solution", streak: 0, wrongHistory: ["soulution"], lastMissedAt: "2026-12-17", lastPassedAt: "" }
+    { word: "opportunity", streak: 1, wrongHistory: ["opportunnity"], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-18" },
+    { word: "issue", streak: 1, wrongHistory: [], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-18" },
+    { word: "solution", streak: 1, wrongHistory: ["soulution"], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-18" }
   ],
   decks: [
     {

@@ -9,7 +9,7 @@
 // ============================================================================
 
 window.STUDY_STATUS = {
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-18",
   source: "01-学习进度与打卡总表.md",
 
   // ---------- 学习者画像与战略（AGENTS.md §1） ----------
@@ -47,7 +47,7 @@ window.STUDY_STATUS = {
     lessonsDone: 6, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
     wordsDone: 170, wordsTotal: 1670,
-    stubbornIn: 16, stubbornOut: 0,
+    stubbornIn: 3, stubbornOut: 13,
     lastR1Accuracy: null
   },
 
@@ -82,7 +82,7 @@ window.STUDY_STATUS = {
       { deck: "Day001-L16", learnedOnDay: 1, nodes: { p1: "↩ 顺延（#2 未做，并入 #3 节点）", p2: "✅ 已完成（2026-12-12｜学习日 #3）", p4: "✅ 已完成（2026-12-14｜学习日 #5）" } },
       { deck: "Day002-L17", learnedOnDay: 2, nodes: { p1: "✅ 已完成（2026-12-12｜学习日 #3）", p2: "✅ 已完成（2026-12-13｜学习日 #4）", p4: "✅ 已完成（2026-12-15｜学习日 #6）" } },
       { deck: "Day003-L18", learnedOnDay: 3, nodes: { p1: "✅ 已完成（2026-12-13｜学习日 #4）", p2: "✅ 已完成（2026-12-14｜学习日 #5）", p4: "✅ 已完成（2026-12-16｜学习日 #7）" } },
-      { deck: "Day004-L19", learnedOnDay: 4, nodes: { p1: "✅ 已完成（2026-12-14｜学习日 #5）", p2: "✅ 已完成（2026-12-15｜学习日 #6）", p4: "学习日 #8" } },
+      { deck: "Day004-L19", learnedOnDay: 4, nodes: { p1: "✅ 已完成（2026-12-14｜学习日 #5）", p2: "✅ 已完成（2026-12-15｜学习日 #6）", p4: "✅ 已完成（2026-12-17｜学习日 #8）" } },
       { deck: "Day005-L20", learnedOnDay: 5, nodes: { p1: "✅ 已完成（2026-12-15｜学习日 #6）", p2: "✅ 已完成（2026-12-16｜学习日 #7）", p4: "学习日 #9" } },
       { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "学习日 #9", p2: "学习日 #10", p4: "学习日 #12" } }
     ]
