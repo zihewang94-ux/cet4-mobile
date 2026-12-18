@@ -2,7 +2,7 @@
 // 唯一 Markdown 档案真源：每日词单/DayNNN-LXX.md
 
 window.DAILY_READINGS = {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "decks": [
     {
       "deckId": "Day001-L16",
@@ -1103,6 +1103,120 @@ window.DAILY_READINGS = {
               "zh": "增进理解",
               "pattern": "______ understanding",
               "tip": "易错：`pro-mote`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deckId": "Day008-L23",
+      "dayLabel": "Day 008",
+      "cycle": "Cycle 02",
+      "stepLabel": "S3/5",
+      "lesson": "L23",
+      "headerTitle": "Day 008（Cycle 02・S3/5）｜Tier 1 四级高频核心词 #196–#215（固定 20 核心词）",
+      "groups": [
+        {
+          "index": 1,
+          "audioId": "Day008-L23-g1",
+          "title": "第一组 #196–#205｜建筑工程、城乡规划与空间特征",
+          "passageTag": "零超纲・融入 L23 KS12–21 综合句型 + `There is / It is` + 复现顽固词 `participate / rely / solution / congratulate`",
+          "en": "Yesterday, I had a letter from my sister, who lives abroad. In her letter, she said that she would visit our region next year. If she comes, she will get a big surprise! Five months ago, local workers finished a big building project and constructed a modern structure in our quiet rural area. Work on the new house had already begun before she left, and my family even decided to expand the lovely garden behind it. There is now a bright public facility near our street, and it is a great place for neighbours to participate in evening meetings. In the past, people here had to rely on urban shops miles away, which was a big problem. Now this effective solution has completely transformed the whole district. Every room has its own special feature, and last week our neighbours came to congratulate us on completing the house!",
+          "enMarkdown": "Yesterday, I had a letter from my sister, who lives abroad. In her letter, she said that she would visit our **region** next year. If she comes, she will get a big surprise! Five months ago, local workers finished a big building **project** and **constructed** a modern **structure** in our quiet **rural** area. Work on the new house had already begun before she left, and my family even decided to **expand** the lovely garden behind it. There is now a bright public **facility** near our street, and it is a great place for neighbours to **participate** in evening meetings. In the past, people here had to **rely** on **urban** shops miles away, which was a big problem. Now this effective **solution** has completely **transformed** the whole district. Every room has its own special **feature**, and last week our neighbours came to **congratulate** us on completing the house!",
+          "zh": "昨天，我收到了住在国外的姐姐的一封信。她在信中说，她明年会来探访我们这一**地区**。如果她来了，一定会大吃一惊！五个月前，当地工人完成了一项大型建筑**工程**，在我们宁静的**乡村**地区**建造**了一座现代化的**建筑**。新房子的工程在她离开前就已经动工了，我们家甚至决定**扩建**房子后面那座漂亮的花园。现在我们街边有了一处明亮的公共**设施**，它是邻居们**参加**晚间聚会的好地方。过去，这里的人们不得不**依赖**几英里外的**城市**商店，这是个大麻烦。如今，这个有效的**解决办法**已经让整个地区彻底**改观**。每个房间都有自己独特的**特点**，上周邻居们还专门来**祝贺**我们建成了新房！",
+          "grammarNotes": [
+            {
+              "title": "L23 课文核心串联：间接引语（KS15）+ 主将从现（KS16）+ 过去完成时（KS14）",
+              "quote": "`In her letter, she said that she would visit our region next year. If she comes, she will get a big surprise! ... Work on the new house had already begun before she left`",
+              "formula": "① 间接引语主句过去时 `said` → 从句 `will` 后移为 **`would`**；② 条件句 **`If + 一般现在时, 主句 will + 动词原形`**；③ 过去的过去用 **`had + 过去分词`**（`had already begun before she left`）。",
+              "explain": "三句话完整复刻了 L23 课文里对 KS12–21 关键句型的经典大串联，尤其注意间接引语里 `said` 后面绝不能留 `will`，`if` 从句里也绝不能写 `*If she will come`。"
+            },
+            {
+              "title": "L23 原书难点：`There is`（某处存在）vs `It is`（指代前文事物）",
+              "quote": "`There is now a bright public facility near our street, and it is a great place for neighbours to participate in evening meetings.`",
+              "formula": "**`There is/are + 事物 + 地点`**（客观存在「某处有……」）；**`It is + 评价/说明`**（指代刚才提到的那一个事物「它是……」）。",
+              "explain": "千万别受中文影响写出 `*Near our street has a facility` 或 `*It is a facility near our street`！先用 `There is` 把新事物引入画面，下一句再用 `it is` 评价它，这是英文最标准的衔接节奏。"
+            },
+            {
+              "title": "L18 & L23 高频动词替换：`had a letter from`",
+              "quote": "`Yesterday, I had a letter from my sister, who lives abroad.`",
+              "formula": "`have a letter from sb.` = `receive a letter from sb.`（收到某人的来信）",
+              "explain": "L23 第一句原话就是 *I had a letter from my sister yesterday.*——这就是 L18 学过的 `have` 替代实义动词用法（这里是动作义，**绝不能加 `got`**！）。"
+            },
+            {
+              "title": "L22 动介搭配实时回头看：`participate in / rely on / congratulate sb. on doing`",
+              "quote": "`participate in evening meetings` / `rely on urban shops` / `congratulate us on completing the house`",
+              "formula": "",
+              "explain": "刚好顺手复习昨天刚入库的三个错词——`rely` 只有 4 个字母（别写成 `relay`）、`congratulate` 别漏中间的 `u`、`participate` 中间是两个 `i`（`par-tic-i-pate`），且介词 `on` 后照样接动名词 `completing`！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "建造一座新房子",
+              "pattern": "______ a new house",
+              "tip": "易错：`con-struct`"
+            },
+            {
+              "zh": "公共设施",
+              "pattern": "public ______",
+              "tip": "易错：`fa-cil-i-ties`，变 `y` 为 `ies`"
+            },
+            {
+              "zh": "使老地区彻底改观",
+              "pattern": "______ the old district",
+              "tip": "易错：`trans-form`"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audioId": "Day008-L23-g2",
+          "title": "第二组 #206–#215｜现代居住、便利优势与生活选择",
+          "passageTag": "零超纲・融入 L23 `There is / It is` 全部用法 + `must be` 推测 + 复现顽固词 `explore / opportunity / issue`",
+          "en": "In my letter back, I told my sister that she could stay with us next summer. Our house is five miles from the city, but it is a very convenient location because there is easy access to the new train station. It is a practical home with a unique modern style, and it must be the only house like this in our town. Living here is very suitable for people who want to explore slower days without losing good city services. There is a great demand for green parks these days, so moving away from loud streets is now a popular trend. A big advantage of our community is that everyone pays attention to saving water and every valuable resource. Besides, it is a great opportunity to talk about each local issue with kind neighbours. If my sister stays with us, she will surely enjoy every quiet morning in our lovely garden!",
+          "enMarkdown": "In my letter back, I told my sister that she could stay with us next summer. Our house is five miles from the city, but it is a very **convenient** location because there is easy **access** to the new train station. It is a **practical** home with a **unique** modern **style**, and it must be the only house like this in our town. Living here is very **suitable** for people who want to **explore** slower days without losing good city services. There is a great **demand** for green parks these days, so moving away from loud streets is now a popular **trend**. A big **advantage** of our community is that everyone pays attention to saving water and every valuable **resource**. Besides, it is a great **opportunity** to talk about each local **issue** with kind neighbours. If my sister stays with us, she will surely enjoy every quiet morning in our lovely garden!",
+          "zh": "在我的回信中，我告诉姐姐她明年夏天可以和我们住在一起。我们的房子离市区五英里，但它是个非常**便利的**位置，因为去新火车站有方便的**通道**。这是一个有着**独特**现代**风格的实用**之家，而且它肯定是我们镇上唯一一座这样的房子。住在这里非常**适合**那些既想**探索**慢节奏生活、又不想失去良好城市服务的人。如今人们对绿色公园的**需求**很大，因此搬离喧闹的街道现在成了一种流行**趋势**。我们社区的一大**优势**是每个人都注重节约用水和每一项宝贵的**资源**。此外，这也是一个与友善邻居探讨每个当地**问题**的好**机会**。如果我姐姐来和我们同住，她一定会享受我们漂亮花园里的每一个宁静清晨！",
+          "grammarNotes": [
+            {
+              "title": "L23 原书难点收官：`It is` 的三大高阶用法 vs `There is`",
+              "quote": "`it is a very convenient location`（指代）｜`there is easy access to ...` / `There is a great demand for ...`（客观存在）｜`it is a great opportunity to talk about ...`（**形式主语 `It is ... to do`**）",
+              "formula": "① 讲「某地/某领域存在某种事物或需求」用 **`There is + 名词`**；② 讲「做某事是一次好机会 / 很方便」用 **`It is + 名词/形容词 + to do sth.`**（真正主语是后面的 `to do`，`It` 帮它占个头位置，避免头重脚轻！）。",
+              "explain": ""
+            },
+            {
+              "title": "L15 & L23 间接引语时态后移：`told ... that she could`",
+              "quote": "`I told my sister that she could stay with us next summer.`",
+              "formula": "`told sb. + (that) + 主语 + could / would + 动词原形`",
+              "explain": "原话是 `You can stay with us.`，放进过去时 `I told my sister` 的间接引语后，情态动词 **`can` 自动退一步变成 `could`**（直接对应 L23 课文原句！）。"
+            },
+            {
+              "title": "L17 & L23 肯定推测：`must be` + 冠词 `a unique`",
+              "quote": "`It is a practical home with a unique modern style, and it must be the only house like this in our town.`",
+              "formula": "`must be` = 对现在事实的肯定推测「肯定是……」；`a unique ...` = `/j/` 辅音开头用 `a` 不用 `an`。",
+              "explain": "复习 L17 的 `must be` 推测用法（对应 L23 结尾原句 *It must be the only modern house in the district.*），顺便避开 `unique` 前误用 `an` 的高频坑！"
+            },
+            {
+              "title": "L20 动名词持续打卡：主语 + 介词后全部 `-ing`",
+              "quote": "`Living here is very suitable for...` / `without losing good city services` / `moving away from loud streets is...` / `pays attention to saving water`",
+              "formula": "",
+              "explain": "一段里连出 4 处动名词，特别盯紧最后一个 **`pay attention to + V-ing`**——这里的 `to` 是**介词**，不是不定式符号，所以后面必须接 **`saving`**！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "便利的位置",
+              "pattern": "a ______ location",
+              "tip": "易错：`con-ven-ient`，别漏 `i`"
+            },
+            {
+              "zh": "能够方便地使用",
+              "pattern": "have easy ______ to",
+              "tip": "易错：`a-c-c-e-s-s`，双 `c` 双 `s`"
+            },
+            {
+              "zh": "宝贵的资源",
+              "pattern": "a valuable ______",
+              "tip": "易错：`re-source`，别漏 `ou`"
             }
           ]
         }

@@ -2,7 +2,7 @@
 // 供 今日复习.html / 听写自测器.html / 周期总课文.html 离线零延迟瞬播
 
 window.AUDIO_MANIFEST = {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "voice": "en-US-AvaNeural",
   "voiceLabel": "美音女声 AvaNeural（本地离线）",
   "words": {
@@ -200,7 +200,27 @@ window.AUDIO_MANIFEST = {
     "trust": "audio/words/trust.mp3",
     "positive": "audio/words/positive.mp3",
     "explore": "audio/words/explore.mp3",
-    "promote": "audio/words/promote.mp3"
+    "promote": "audio/words/promote.mp3",
+    "construct": "audio/words/construct.mp3",
+    "project": "audio/words/project.mp3",
+    "structure": "audio/words/structure.mp3",
+    "facility": "audio/words/facility.mp3",
+    "region": "audio/words/region.mp3",
+    "urban": "audio/words/urban.mp3",
+    "rural": "audio/words/rural.mp3",
+    "expand": "audio/words/expand.mp3",
+    "feature": "audio/words/feature.mp3",
+    "transform": "audio/words/transform.mp3",
+    "convenient": "audio/words/convenient.mp3",
+    "advantage": "audio/words/advantage.mp3",
+    "access": "audio/words/access.mp3",
+    "practical": "audio/words/practical.mp3",
+    "suitable": "audio/words/suitable.mp3",
+    "unique": "audio/words/unique.mp3",
+    "style": "audio/words/style.mp3",
+    "demand": "audio/words/demand.mp3",
+    "resource": "audio/words/resource.mp3",
+    "trend": "audio/words/trend.mp3"
   },
   "examples": {
     "improve": "audio/examples/improve.mp3",
@@ -397,7 +417,27 @@ window.AUDIO_MANIFEST = {
     "trust": "audio/examples/trust.mp3",
     "positive": "audio/examples/positive.mp3",
     "explore": "audio/examples/explore.mp3",
-    "promote": "audio/examples/promote.mp3"
+    "promote": "audio/examples/promote.mp3",
+    "construct": "audio/examples/construct.mp3",
+    "project": "audio/examples/project.mp3",
+    "structure": "audio/examples/structure.mp3",
+    "facility": "audio/examples/facility.mp3",
+    "region": "audio/examples/region.mp3",
+    "urban": "audio/examples/urban.mp3",
+    "rural": "audio/examples/rural.mp3",
+    "expand": "audio/examples/expand.mp3",
+    "feature": "audio/examples/feature.mp3",
+    "transform": "audio/examples/transform.mp3",
+    "convenient": "audio/examples/convenient.mp3",
+    "advantage": "audio/examples/advantage.mp3",
+    "access": "audio/examples/access.mp3",
+    "practical": "audio/examples/practical.mp3",
+    "suitable": "audio/examples/suitable.mp3",
+    "unique": "audio/examples/unique.mp3",
+    "style": "audio/examples/style.mp3",
+    "demand": "audio/examples/demand.mp3",
+    "resource": "audio/examples/resource.mp3",
+    "trend": "audio/examples/trend.mp3"
   },
   "stories": {
     "Cycle01-act1": "audio/stories/Cycle01-act1.mp3",
@@ -427,6 +467,8 @@ window.AUDIO_MANIFEST = {
     "Day006-L21-g1": "audio/readings/Day006-L21-g1.mp3",
     "Day006-L21-g2": "audio/readings/Day006-L21-g2.mp3",
     "Day007-L22-g1": "audio/readings/Day007-L22-g1.mp3",
-    "Day007-L22-g2": "audio/readings/Day007-L22-g2.mp3"
+    "Day007-L22-g2": "audio/readings/Day007-L22-g2.mp3",
+    "Day008-L23-g1": "audio/readings/Day008-L23-g1.mp3",
+    "Day008-L23-g2": "audio/readings/Day008-L23-g2.mp3"
   }
 };
