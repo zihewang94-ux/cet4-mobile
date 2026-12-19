@@ -28,33 +28,33 @@ window.STUDY_STATUS = {
   card: {
     cycle: "Cycle 02",
     lessons: "L21–L25",
-    done: 2,
+    done: 3,
     target: 5,
     reviewState: "未触发",           // 未触发 / 待跑 R1 / 待跑 R2
-    nextLesson: "L23 A new house（综合复习 KS12–21 + There is vs It is）",
-    nextAudio: "../us/NCE2/23.A New House.mp3",
-    nextDeck: "Day008-L23（#196–#215，固定 20 四级高频词，已预生成）",
-    nextDeckFile: "每日词单/Day008-L23.md",
-    nextWordNo: "#216",
+    nextLesson: "L24 It could be worse（Unit 1 结课总复习：KS1–23 & SD2–23）",
+    nextAudio: "../us/NCE2/24.It Could be Worse.mp3",
+    nextDeck: "Day009-L24（#216–#235，固定 20 四级高频词，已预生成）",
+    nextDeckFile: "每日词单/Day009-L24.md",
+    nextWordNo: "#236",
     valve: "正常🟢（Cycle 02 起固定 20 四级高频词 / 学习单元）｜模块 C ≤ 40 min｜贴报告顺手报耗时｜+7/+15 并入 R1/R2",
     overtimeCount: 0,
     overtimeLimit: 3,
-    studyDayIndex: 9               // 打卡日序号（学习日与 R1/R2 复习日完成均 +1，仅忙日跳过不动）
+    studyDayIndex: 10              // 打卡日序号（学习日与 R1/R2 复习日完成均 +1，仅忙日跳过不动）
   },
 
   // ---------- 总体进度仪表盘 ----------
   dashboard: {
-    lessonsDone: 7, lessonsTotal: 81,
+    lessonsDone: 8, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
-    wordsDone: 190, wordsTotal: 1670,
-    stubbornIn: 7, stubbornOut: 13,
+    wordsDone: 210, wordsTotal: 1670,
+    stubbornIn: 8, stubbornOut: 13,
     lastR1Accuracy: null
   },
 
   // ---------- 16 个滚动 Cycle 里程碑（01 中段总表） ----------
   cycles: [
     { id: "Cycle 01", lessons: "L16–L20", focus: "Unit 1 收尾起步（条件句、情态动词、have、动名词）", tier: "Tier 1 启动（150 核心词历史）", state: "已完结", done: 5, target: 5 },
-    { id: "Cycle 02", lessons: "L21–L25", focus: "Unit 1 结课(L24) → Unit 2 并列句(L25)", tier: "Tier 1（100 四级高频词）", state: "进行中", done: 2, target: 5 },
+    { id: "Cycle 02", lessons: "L21–L25", focus: "Unit 1 结课(L24) → Unit 2 并列句(L25)", tier: "Tier 1（100 四级高频词）", state: "进行中", done: 3, target: 5 },
     { id: "Cycle 03", lessons: "L26–L30", focus: "Unit 2（状态动词、过去与现在完成时对比、冠词）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
     { id: "Cycle 04", lessons: "L31–L35", focus: "Unit 2（used to、比较结构、方位介词、多时态被动）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
     { id: "Cycle 05", lessons: "L36–L40", focus: "Unit 2（将来完成、过去完成、间接引语、第二类虚拟）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
@@ -77,29 +77,30 @@ window.STUDY_STATUS = {
     perSession: "在 今日复习.html 极简卡片速刷到期词包 + 顽固错词，可全量听写或仅送模糊+顽固词听写；刷完顽固词务必贴报告推进跨日 3/3 毕业",
     dailyCap: "短周期日级自然控量，忙日可弹性顺延合并，零欠债",
     counting: "艾宾浩斯复习一律不递增 X/5；只有当日完整新词包听写才 +1",
-    studyDayIndex: 9,
+    studyDayIndex: 10,
     decks: [
       { deck: "Day001-L16", learnedOnDay: 1, nodes: { p1: "↩ 顺延（#2 未做，并入 #3 节点）", p2: "✅ 已完成（2026-12-12｜学习日 #3）", p4: "✅ 已完成（2026-12-14｜学习日 #5）" } },
       { deck: "Day002-L17", learnedOnDay: 2, nodes: { p1: "✅ 已完成（2026-12-12｜学习日 #3）", p2: "✅ 已完成（2026-12-13｜学习日 #4）", p4: "✅ 已完成（2026-12-15｜学习日 #6）" } },
       { deck: "Day003-L18", learnedOnDay: 3, nodes: { p1: "✅ 已完成（2026-12-13｜学习日 #4）", p2: "✅ 已完成（2026-12-14｜学习日 #5）", p4: "✅ 已完成（2026-12-16｜学习日 #7）" } },
       { deck: "Day004-L19", learnedOnDay: 4, nodes: { p1: "✅ 已完成（2026-12-14｜学习日 #5）", p2: "✅ 已完成（2026-12-15｜学习日 #6）", p4: "✅ 已完成（2026-12-17｜学习日 #8）" } },
       { deck: "Day005-L20", learnedOnDay: 5, nodes: { p1: "✅ 已完成（2026-12-15｜学习日 #6）", p2: "✅ 已完成（2026-12-16｜学习日 #7）", p4: "✅ 已完成（2026-12-18｜学习日 #9）" } },
-      { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "✅ 已完成（2026-12-18｜学习日 #9）", p2: "学习日 #10", p4: "学习日 #12" } },
-      { deck: "Day007-L22", learnedOnDay: 9, nodes: { p1: "学习日 #10", p2: "学习日 #11", p4: "学习日 #13" } }
+      { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "✅ 已完成（2026-12-18｜学习日 #9）", p2: "✅ 已完成（2026-12-19｜学习日 #10）", p4: "学习日 #12" } },
+      { deck: "Day007-L22", learnedOnDay: 9, nodes: { p1: "✅ 已完成（2026-12-19｜学习日 #10）", p2: "学习日 #11", p4: "学习日 #13" } },
+      { deck: "Day008-L23", learnedOnDay: 10, nodes: { p1: "学习日 #11", p2: "学习日 #12", p4: "学习日 #14" } }
     ]
   },
 
-  // ---------- 今日三步（Cycle 02 S3：L23 A new house · 固定 20 四级高频词！） ----------
+  // ---------- 今日三步（Cycle 02 S4：L24 It could be worse · Unit 1 结课总复习！） ----------
   todayPlan: {
-    note: "Cycle 02 · S2 已打卡（Day007-L22 盲听进阶 80.0%，同日首批 13 个顽固词正式毕业🏆）！下一课（打卡日 #10）进入 Cycle 02 · S3（L23 A new house + Day008-L23，20 个城乡建设与现代居住四级高频词），同时复习 Day006-L21 与 Day007-L22！",
+    note: "Cycle 02 · S3 已打卡（Day008-L23 盲听进阶 95.0%，仅错 feature，同日顽固词专练 7/7 100% 全员晋级！）！下一课（打卡日 #11）进入 Cycle 02 · S4（L24 It could be worse + Day009-L24，Unit 1 结课总复习），同时复习 Day007-L22 与 Day008-L23，且 opportunity/issue/solution 离毕业只差最后 1 步🏆！",
     modules: [
       {
         id: "A",
-        name: "模块 A · 新二 L23 网课 + 美音盲听跟读",
+        name: "模块 A · 新二 L24 网课 + 美音盲听跟读",
         minutes: 55,
         items: [
-          "看完新二 L23《A new house》网课，串通 KS12–21 综合句型并吃透 There is vs It is 区别",
-          "用 us/NCE2/23.A New House.mp3 + .lrc 完成 10 分钟四步盲听跟读"
+          "看完新二 L24《It could be worse》网课，完成 Unit 1 总复习（KS1–23 & SD2–23 感叹句/双宾语/所有格/可分短语动词）",
+          "用 us/NCE2/24.It Could be Worse.mp3 + .lrc 完成 10 分钟四步盲听跟读"
         ]
       },
       {
@@ -107,16 +108,16 @@ window.STUDY_STATUS = {
         name: "模块 B · 5 分钟抽查（先作答再批改）",
         minutes: 5,
         items: [
-          "在对话发「开始今日学习」或「学完 L23 了」，完成 Cycle02 抽查包 L23 的 3 道快题并存档 05"
+          "在对话发「开始今日学习」或「学完 L24 了」，完成 Cycle02 抽查包 L24 的 3 道快题并存档 05"
         ]
       },
       {
         id: "C",
-        name: "模块 C · Day008-L23（20 四级高频词）+ 美音听写",
+        name: "模块 C · Day009-L24（20 四级高频词）+ 美音听写",
         minutes: 40,
         items: [
-          "精读 每日词单/Day008-L23.md 两段零超纲微短文 + 语法精讲（#196–#215，暗线全复现 7 个在库顽固词）",
-          "在 听写自测器.html 完成 Day008-L23 全部 20 词全拼写，把报告（附总耗时）贴回对话记 3/5"
+          "精读 每日词单/Day009-L24.md 两段零超纲微短文 + 语法精讲（#216–#235，暗线复现 feature / issue / solution / rely / opportunity / explore）",
+          "在 听写自测器.html 完成 Day009-L24 全部 20 词全拼写，把报告（附总耗时）贴回对话记 4/5"
         ]
       }
     ]
@@ -126,7 +127,8 @@ window.STUDY_STATUS = {
   links: [
     { name: "📅 今日复习道具", path: "今日复习.html", tip: "极简卡片墙 · 点卡片弹详解大卡 · 离线自然美音瞬播" },
     { name: "🎧 听写自测器", path: "听写自测器.html", tip: "本地神经网络美音瞬播 · 音节卡片弹窗 + 例句中文详解" },
-    { name: "📄 Day008 词单（L23 · 下一课）", path: "每日词单/Day008-L23.md", tip: "Cycle 02 S3｜#196–#215 固定 20 四级高频词（已预生成，0 超纲）" },
+    { name: "📄 Day009 词单（L24 · 下一课）", path: "每日词单/Day009-L24.md", tip: "Cycle 02 S4｜#216–#235 固定 20 四级高频词（Unit 1 结课，已预生成，0 超纲）" },
+    { name: "📄 Day008 词单（L23 · 已打卡）", path: "每日词单/Day008-L23.md", tip: "已打卡 20 四级高频词（19/20 = 95.0%），错词 feature" },
     { name: "📄 Day007 词单（L22 · 已打卡）", path: "每日词单/Day007-L22.md", tip: "已打卡 20 四级高频词（16/20 = 80.0%），错词 rely / congratulate / participate / explore" },
     { name: "📄 Day006 词单（L21 · 已打卡）", path: "每日词单/Day006-L21.md", tip: "已打卡 20 四级高频词（18/20 = 90.0%），错词 issue / solution" },
     { name: "📝 Cycle 02 抽查包（L21–L25）", path: "新二抽查题库/Cycle02-L21-L25抽查包.md", tip: "Cycle 02 模块 B / R1 / R2 全套题库" },

@@ -2,7 +2,7 @@
 // 供 今日复习.html / 听写自测器.html / 周期总课文.html 离线零延迟瞬播
 
 window.AUDIO_MANIFEST = {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "voice": "en-US-AvaNeural",
   "voiceLabel": "美音女声 AvaNeural（本地离线）",
   "words": {
@@ -220,7 +220,27 @@ window.AUDIO_MANIFEST = {
     "style": "audio/words/style.mp3",
     "demand": "audio/words/demand.mp3",
     "resource": "audio/words/resource.mp3",
-    "trend": "audio/words/trend.mp3"
+    "trend": "audio/words/trend.mp3",
+    "sincere": "audio/words/sincere.mp3",
+    "moral": "audio/words/moral.mp3",
+    "principle": "audio/words/principle.mp3",
+    "integrity": "audio/words/integrity.mp3",
+    "generous": "audio/words/generous.mp3",
+    "loyal": "audio/words/loyal.mp3",
+    "forgive": "audio/words/forgive.mp3",
+    "innocent": "audio/words/innocent.mp3",
+    "apologize": "audio/words/apologize.mp3",
+    "blame": "audio/words/blame.mp3",
+    "incident": "audio/words/incident.mp3",
+    "anxious": "audio/words/anxious.mp3",
+    "panic": "audio/words/panic.mp3",
+    "property": "audio/words/property.mp3",
+    "security": "audio/words/security.mp3",
+    "investigate": "audio/words/investigate.mp3",
+    "assist": "audio/words/assist.mp3",
+    "response": "audio/words/response.mp3",
+    "ensure": "audio/words/ensure.mp3",
+    "optimistic": "audio/words/optimistic.mp3"
   },
   "examples": {
     "improve": "audio/examples/improve.mp3",
@@ -437,7 +457,27 @@ window.AUDIO_MANIFEST = {
     "style": "audio/examples/style.mp3",
     "demand": "audio/examples/demand.mp3",
     "resource": "audio/examples/resource.mp3",
-    "trend": "audio/examples/trend.mp3"
+    "trend": "audio/examples/trend.mp3",
+    "sincere": "audio/examples/sincere.mp3",
+    "moral": "audio/examples/moral.mp3",
+    "principle": "audio/examples/principle.mp3",
+    "integrity": "audio/examples/integrity.mp3",
+    "generous": "audio/examples/generous.mp3",
+    "loyal": "audio/examples/loyal.mp3",
+    "forgive": "audio/examples/forgive.mp3",
+    "innocent": "audio/examples/innocent.mp3",
+    "apologize": "audio/examples/apologize.mp3",
+    "blame": "audio/examples/blame.mp3",
+    "incident": "audio/examples/incident.mp3",
+    "anxious": "audio/examples/anxious.mp3",
+    "panic": "audio/examples/panic.mp3",
+    "property": "audio/examples/property.mp3",
+    "security": "audio/examples/security.mp3",
+    "investigate": "audio/examples/investigate.mp3",
+    "assist": "audio/examples/assist.mp3",
+    "response": "audio/examples/response.mp3",
+    "ensure": "audio/examples/ensure.mp3",
+    "optimistic": "audio/examples/optimistic.mp3"
   },
   "stories": {
     "Cycle01-act1": "audio/stories/Cycle01-act1.mp3",

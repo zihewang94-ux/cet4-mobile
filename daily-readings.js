@@ -2,7 +2,7 @@
 // 唯一 Markdown 档案真源：每日词单/DayNNN-LXX.md
 
 window.DAILY_READINGS = {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "decks": [
     {
       "deckId": "Day001-L16",
@@ -1217,6 +1217,120 @@ window.DAILY_READINGS = {
               "zh": "宝贵的资源",
               "pattern": "a valuable ______",
               "tip": "易错：`re-source`，别漏 `ou`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deckId": "Day009-L24",
+      "dayLabel": "Day 009",
+      "cycle": "Cycle 02",
+      "stepLabel": "S4/5",
+      "lesson": "L24",
+      "headerTitle": "Day 009（Cycle 02・S4/5）｜Tier 1 四级高频核心词 #216–#235（固定 20 核心词）",
+      "groups": [
+        {
+          "index": 1,
+          "audioId": "Day009-L24-g1",
+          "title": "第一组 #216–#225｜诚信品格、道德准则与人际善意",
+          "passageTag": "零超纲・融入 L24 Unit 1 总复习语法与 SD2/8/9/13 + 复现顽固词 `opportunity / rely`",
+          "en": "Yesterday evening, I entered the hotel manager's office because I had just lost £50 and felt very upset. At first, I wanted to blame someone in the hotel for taking my money, even when I had no reason at all. The manager was sympathetic and said, \"Everyone is losing money these days!\" He started to complain about this wicked world, but his words were interrupted by a knock at the door. A young girl walked in with a sincere smile and put a white envelope on the manager's desk. It contained every single pound! She explained that she had found it outside this gentleman's room and followed a good moral principle: never keep anything that belongs to others. What a kind and generous person she is! Her great integrity and loyal service moved everyone in the room. I quickly went over to apologize to the innocent workers for blaming them, and they smiled and decided to forgive my mistake right away. That warm moment gave me a great opportunity to see that we can still rely on honesty in this world!",
+          "enMarkdown": "Yesterday evening, I entered the hotel manager's office because I had just lost £50 and felt very upset. At first, I wanted to **blame** someone in the hotel for taking my money, even when I had no reason at all. The manager was sympathetic and said, \"Everyone is losing money these days!\" He started to complain about this wicked world, but his words were interrupted by a knock at the door. A young girl walked in with a **sincere** smile and put a white envelope on the manager's desk. It contained every single pound! She explained that she had found it outside this gentleman's room and followed a good **moral** **principle**: never keep anything that belongs to others. What a kind and **generous** person she is! Her great **integrity** and **loyal** service moved everyone in the room. I quickly went over to **apologize** to the **innocent** workers for blaming them, and they smiled and decided to **forgive** my mistake right away. That warm moment gave me a great **opportunity** to see that we can still **rely** on honesty in this world!",
+          "zh": "昨天傍晚，我走进旅馆经理的办公室，因为我刚丢了 50 英镑，感到非常心烦。起初，我想**责怪**旅馆里的某个人拿了我的钱，哪怕我根本没有任何理由。经理深表同情地说：“如今大家都在丢钱！”他开始抱怨这个邪恶的世道，但话音被一阵敲门声打断了。一位年轻女孩带着**真诚的**微笑走了进来，把一只白色信封放在经理桌上。里面一分不少地装着那 50 英镑！她解释说，自己是在这位先生的房门外捡到的，而且她遵循着一条良好的**道德原则**：绝不私留任何属于别人的东西。她是多么善良又**慷慨**的人啊！她高尚的**诚信**和**忠实的**服务打动了屋里的每一个人。我连忙走上前，为自己错怪了那些**无辜的**员工而向他们**道歉**，他们微笑着当场决定**原谅**我的过失。那个温暖的瞬间给了我一次极好的**机会**，让我看到在这个世界上我们依然可以**信赖**诚实！",
+          "grammarNotes": [
+            {
+              "title": "L24 Unit 1 核心大串联：过去完成时 + 一般过去时被动 + 现在进行时表抱怨",
+              "quote": "`I had just lost £50 and felt very upset.` ｜ `\"Everyone is losing money these days!\"` ｜ `his words were interrupted by a knock at the door.`",
+              "formula": "① 丢钱在走进办公室之前 → **`had + 过去分词`**；② **`Everyone` 永远作单数**，配 `is`（现在进行时 `is losing ... these days` 专门表达**反复出现且带抱怨**的语气！）；③ 一般过去时被动 = **`was / were + 过去分词`**。",
+              "explain": "三句话完整复现了 L24 课文的全部核心时态与语态亮点，也是 Unit 1（L1–L24）最重要的结课压轴套路。"
+            },
+            {
+              "title": "L24 SD2 复习：`What` 引导的感叹句",
+              "quote": "`What a kind and generous person she is!`",
+              "formula": "**`What + a/an + 形容词 + 单数可数名词 + 主语 + 谓语!`**（若是复数或不可数名词如 `news / honesty`，则去掉 `a/an`，如 `What good news it is!`）。",
+              "explain": "紧盯中心词——只要中心词是**名词**（`person / garden / news`），感叹词一律用 **`What`**（中心词是孤零零的形容词/副词才用 `How`）。"
+            },
+            {
+              "title": "L24 SD9 & SD13 复习：`no` 等价否定 + 名词所有格撇号位置",
+              "quote": "`I had no reason at all.` ｜ `the hotel manager's office` ｜ `outside this gentleman's room`",
+              "formula": "① **`had no ...` = `did not have any ...`**（用 `no` 时动词必须改肯定，严禁双重否定！）；② 单数名词与不规则复数（`children's`）加 **`'s`**；以 `-s` 结尾的规则复数（`workers' / soldiers'`）直接加撇号 **`'`**。",
+              "explain": ""
+            },
+            {
+              "title": "L22 动介搭配联动：`blame sb. for doing` / `apologize to sb. for doing`",
+              "quote": "`blame someone in the hotel for taking my money` ｜ `apologize to the innocent workers for blaming them`",
+              "formula": "",
+              "explain": "再次锁定 L20 + L22 铁律——介词 **`for`** 后面只要跟动词，必须一律变 **`-ing`**（`for taking`、`for blaming`）！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "真诚的微笑",
+              "pattern": "a ______ smile",
+              "tip": "易错：`sin-cere`"
+            },
+            {
+              "zh": "遵循一条良好的原则",
+              "pattern": "follow a good ______",
+              "tip": "易错：`prin-ci-ple`，`-ple` 不是 `-pal`"
+            },
+            {
+              "zh": "向无辜的员工道歉",
+              "pattern": "______ to the innocent workers",
+              "tip": "易错：`a-pol-o-gize`"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audioId": "Day009-L24-g2",
+          "title": "第二组 #226–#235｜突发失物、情绪波动与妥善应对",
+          "passageTag": "零超纲・融入 L24 SD3 双宾语 + SD7 可分短语动词 + `It could be worse` + 复现顽固词 `feature / issue / explore / solution`",
+          "en": "Looking back on that small incident, I realize how quickly a little mistake can make us feel anxious. Earlier that afternoon, I had taken my coat off, put it down near the door, and walked out in a hurry without looking in my pocket. When I noticed the empty pocket, I ran back in a panic, afraid of losing my private property. Best of all, good hotel security is a key feature of this modern building. Two kind workers immediately came to assist me and promised to investigate the issue floor by floor. I felt much better after their polite response, and the manager even brought me a hot cup of tea while we waited. Just ten minutes later, the honest girl found the envelope in the hall and handed it to the manager! To ensure I never face such a problem again, I now look in my pockets carefully before I go out to explore a new city. After all, it could be worse—staying optimistic and polite always brings a better solution!",
+          "enMarkdown": "Looking back on that small **incident**, I realize how quickly a little mistake can make us feel **anxious**. Earlier that afternoon, I had taken my coat off, put it down near the door, and walked out in a hurry without looking in my pocket. When I noticed the empty pocket, I ran back in a **panic**, afraid of losing my private **property**. Best of all, good hotel **security** is a key **feature** of this modern building. Two kind workers immediately came to **assist** me and promised to **investigate** the **issue** floor by floor. I felt much better after their polite **response**, and the manager even brought me a hot cup of tea while we waited. Just ten minutes later, the honest girl found the envelope in the hall and handed it to the manager! To **ensure** I never face such a problem again, I now look in my pockets carefully before I go out to **explore** a new city. After all, it could be worse—staying **optimistic** and polite always brings a better **solution**!",
+          "zh": "回想起那起小**风波**，我意识到一点小疏忽多么容易让我们感到**焦虑**。那天下午早些时候，我脱下外套，把它放在门边，连口袋都没看就匆匆走了出去。发现口袋空了之后，我**惊慌失措**地跑回去，生怕丢了自己的私人**财物**。最棒的是，良好的旅馆**安保**是这座现代建筑的一大核心**特色**。两位善良的员工立刻赶来**协助**我，并答应一层一层地**调查**这个**问题**。看到他们礼貌的**回应**后，我感觉好多了，经理甚至在我们等待时给我端来了一杯热茶。仅仅十分钟后，那位诚实的女孩就在大厅里找到了信封，并把它交给了经理！为了**确保**不再遇到这类麻烦，我现在每次出门**探索**一座新城市前都会仔细检查口袋。说到底，情况本来可能更糟（不幸中之万幸）——保持**乐观**与礼貌总能带来更好的**解决办法**！",
+          "grammarNotes": [
+            {
+              "title": "L24 SD7 重点复习：可分短语动词的宾语位置铁律",
+              "quote": "`I had taken my coat off, put it down near the door`",
+              "formula": "① 宾语是**名词**时，放中间或放后面都可以（`take my coat off` = `take off my coat`）；② 宾语是**人称代词（`it / them`）**时，**必须夹在中间**（`put it down` / `take it off`，绝不能说 `*put down it`！）。",
+              "explain": "这是 L24 课后专项总复习与 Unit 1 抽查的超级必考点，读到 `put it down` 顺口多念两遍养成语感！"
+            },
+            {
+              "title": "L24 SD3 重点复习：双宾语 `to` vs `for` 互换",
+              "quote": "`the manager even brought me a hot cup of tea` ｜ `handed it to the manager`",
+              "formula": "① `bring sb. sth.` = `bring sth. to sb.`（给某人端来某物）；② `hand sb. sth.` = `hand sth. to sb.`（当直接宾语是代词 `it` 时，通常把 `it` 放前面写 **`handed it to the manager`**，不说 `*handed the manager it`！）。",
+              "explain": ""
+            },
+            {
+              "title": "L24 标题与收官句型：`It could be worse` + 动名词作主语",
+              "quote": "`After all, it could be worse—staying optimistic and polite always brings a better solution!`",
+              "formula": "`It could be worse.`（情态动词 `could` 表虚拟/委婉推测「情况本来可能更糟」= 不幸中之万幸）；单个动名词短语 `staying optimistic and polite` 作主语看作一件事，谓语动词必须用**第三人称单数 `brings`**！",
+              "explain": ""
+            },
+            {
+              "title": "昨日错词精准回炉：`feature`（盯死 `-ture`！）",
+              "quote": "`good hotel security is a key feature of this modern building.`",
+              "formula": "",
+              "explain": "昨天 `Day008` 唯一失误的词就是 **`feature`**（误拼成 `feasure`）！记住它和 `structure / future / picture` 一样，读 `/tʃər/` 的后缀永远拼 **`-ture`**（`fea-ture`），只有读 `/ʒər/` 的 `pleasure / measure` 才写 `-sure`！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "对……感到焦虑",
+              "pattern": "feel ______ about",
+              "tip": "易错：`anx-ious`，别漏 `i`"
+            },
+            {
+              "zh": "保护私人财物",
+              "pattern": "protect private ______",
+              "tip": "易错：`prop-er-ty`"
+            },
+            {
+              "zh": "保持乐观",
+              "pattern": "stay ______",
+              "tip": "易错：`op-ti-mis-tic`"
             }
           ]
         }
