@@ -1,6 +1,6 @@
 {
-  "version": "83940047",
-  "builtAt": "2026-12-19T07:28:21.018Z",
+  "version": "c7c735e1",
+  "builtAt": "2026-12-19T07:29:11.596Z",
   "wordbankUpdatedAt": "2026-12-19",
   "statusUpdatedAt": "2026-12-19",
   "shellFiles": [
@@ -30,8 +30,8 @@
     "./audio-engine.js"
   ],
   "audio": {
-    "count": 498,
-    "totalBytes": 17678304,
+    "count": 500,
+    "totalBytes": 18389232,
     "urls": [
       "audio/words/ability.mp3",
       "audio/words/access.mp3",
@@ -530,7 +530,9 @@
       "audio/readings/Day007-L22-g1.mp3",
       "audio/readings/Day007-L22-g2.mp3",
       "audio/readings/Day008-L23-g1.mp3",
-      "audio/readings/Day008-L23-g2.mp3"
+      "audio/readings/Day008-L23-g2.mp3",
+      "audio/readings/Day009-L24-g1.mp3",
+      "audio/readings/Day009-L24-g2.mp3"
     ]
   }
 }

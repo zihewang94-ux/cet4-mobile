@@ -509,6 +509,8 @@ window.AUDIO_MANIFEST = {
     "Day007-L22-g1": "audio/readings/Day007-L22-g1.mp3",
     "Day007-L22-g2": "audio/readings/Day007-L22-g2.mp3",
     "Day008-L23-g1": "audio/readings/Day008-L23-g1.mp3",
-    "Day008-L23-g2": "audio/readings/Day008-L23-g2.mp3"
+    "Day008-L23-g2": "audio/readings/Day008-L23-g2.mp3",
+    "Day009-L24-g1": "audio/readings/Day009-L24-g1.mp3",
+    "Day009-L24-g2": "audio/readings/Day009-L24-g2.mp3"
   }
 };
