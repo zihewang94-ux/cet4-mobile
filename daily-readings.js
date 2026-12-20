@@ -2,7 +2,7 @@
 // 唯一 Markdown 档案真源：每日词单/DayNNN-LXX.md
 
 window.DAILY_READINGS = {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "decks": [
     {
       "deckId": "Day001-L16",
@@ -1331,6 +1331,114 @@ window.DAILY_READINGS = {
               "zh": "保持乐观",
               "pattern": "stay ______",
               "tip": "易错：`op-ti-mis-tic`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deckId": "Day010-L25",
+      "dayLabel": "Day 010",
+      "cycle": "Cycle 02",
+      "stepLabel": "S5/5",
+      "lesson": "L25",
+      "headerTitle": "Day 010（Cycle 02・S5/5）｜Tier 1 四级高频核心词 #236–#255（固定 20 核心词）",
+      "groups": [
+        {
+          "index": 1,
+          "audioId": "Day010-L25-g1",
+          "title": "第一组 #236–#245｜语言表达、口音障碍与跨文化沟通",
+          "passageTag": "零超纲・融入 L25 并列句与 `not only ... but ... as well` / `neither ... nor` / `the English` + 复现顽固词 `anxious / rely / feature`",
+          "en": "Last month, I arrived in London at last, and the big, dark railway station immediately made me feel a little anxious. I did not know the way to my hotel, so I asked a friendly porter for help. I tried to speak fluent English and used my best vocabulary to convey my question clearly. I not only spoke carefully, but tried to pronounce every word clearly as well! However, my words seemed to confuse him, and he answered with a special local accent. He spoke neither slowly nor clearly, so I could not interpret his answer at first. In that busy context, it felt like there was a big language barrier between us. I stopped trying to translate each single word in my head and began to rely on his warm smile and kind face instead. Soon we both understood each other! A funny feature of England is that the English understand each other well, while English still seems surprising to a foreigner!",
+          "enMarkdown": "Last month, I arrived in London at last, and the big, dark railway station immediately made me feel a little **anxious**. I did not know the way to my hotel, so I asked a friendly porter for help. I tried to speak **fluent** English and used my best **vocabulary** to **convey** my question clearly. I not only spoke carefully, but tried to **pronounce** every word clearly as well! However, my words seemed to **confuse** him, and he answered with a special local **accent**. He spoke neither slowly nor clearly, so I could not **interpret** his answer at first. In that busy **context**, it felt like there was a big language **barrier** between us. I stopped trying to **translate** each single word in my head and began to **rely** on his warm smile and kind face instead. Soon we both understood each other! A funny **feature** of England is that the English understand each other well, while English still seems surprising to a foreigner!",
+          "zh": "上个月，我终于抵达伦敦，那座又大又暗的火车站立刻让我感到有点**焦虑**。我不知道去旅馆的路，于是向一位友善的搬运工求助。我试着说一口**流利的**英语，并使出我最好的**词汇**把问题清楚地**传达**出来。我不仅说得很仔细，而且努力把每个词都**发音**清晰！然而，我的话似乎让他很**困惑**，他带着浓重的当地**口音**回答了我。他说得既不慢也不清楚，所以我一开始根本没法**理解**他的回答。在那个嘈杂忙碌的**语境**里，感觉我们之间隔着一道巨大的语言**障碍**。我不再试着在脑子里逐个**翻译**单词，而是开始**依靠**他温暖的微笑和善意的表情。很快我们俩就明白彼此的意思了！英国一个有趣的**特点**就是：英国人彼此听得很明白，而英语对外国人来说却依然令人惊讶！",
+          "grammarNotes": [
+            {
+              "title": "L25 核心句型一：`not only ... but ... as well` 与省略重复主语",
+              "quote": "`I not only spoke carefully, but tried to pronounce every word clearly as well!`",
+              "formula": "**`not only + 成分 A, but + 成分 B + as well`**（= `not only ... but also ...`）；前后分句主语都是 `I` 时，后半句直接省去重复主语 `I`，直接接动词 `tried`，句子干净利落！ * 避坑点：前后连接的两部分必须**词性/结构对等**（本句是动词短语 `spoke carefully` 配动词短语 `tried to pronounce ...`）。",
+              "explain": ""
+            },
+            {
+              "title": "L25 核心句型二：`neither ... nor ...` 严禁双重否定",
+              "quote": "`He spoke neither slowly nor clearly, so I could not interpret his answer at first.`",
+              "formula": "**`肯定形式谓语动词 + neither A nor B`**（表示「既不 A 也不 B」）。 * 避坑点：千万别写成 `*He did not speak neither slowly nor clearly.`！`neither ... nor` 本身已自带否定含义，谓语必须用**肯定过去式 `spoke`**，且 `slowly` 与 `clearly` 同为副词完全对等！",
+              "explain": ""
+            },
+            {
+              "title": "L25 高频考点：`the English`（复数）vs `English`（不可数单数）",
+              "quote": "`the English understand each other well, while English still seems surprising to a foreigner!`",
+              "formula": "① **`the + 国籍形容词`**（`the English / the Chinese / the French`）指**该国人民这一群体**，作主语永远配**复数动词**（`understand`）；② 不加 `the` 的 **`English`** 指**英语这门语言**，是不可数名词，永远配**单数动词**（`seems / is`）！",
+              "explain": ""
+            },
+            {
+              "title": "昨日错词精准回炉：`anxious`（盯紧词首 `a`！）+ `feature`（盯紧 `-ture`！）",
+              "quote": "`made me feel a little anxious` ｜ `A funny feature of England`",
+              "formula": "",
+              "explain": "昨天 `Day009` 唯一失误词就是 **`anxious`**（误拼成 `enxious`）！把词首 **`a`** 和 `angry / anxiety` 绑在一起记（**`anx-ious`**，别写 `e`、别漏 `i`）；顺手再巩固 `feature` 的 `-ture`！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "特殊的当地口音",
+              "pattern": "a special local ______",
+              "tip": "易错：`ac-cent`，双 `c`"
+            },
+            {
+              "zh": "提高你的英语词汇量",
+              "pattern": "improve your English ______",
+              "tip": "易错：`vo-cab-u-lar-y`，注意 `lar` 是 `a`"
+            },
+            {
+              "zh": "面对语言障碍",
+              "pattern": "face a language ______",
+              "tip": "易错：`bar-ri-er`，双 `r`"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "audioId": "Day010-L25-g2",
+          "title": "第二组 #246–#255｜异国旅途、文化差异与日常适应",
+          "passageTag": "零超纲・融入 L25 并列句关联连词 `neither ... nor` / `either ... or` / `both ... and` + 复现顽固词 `explore / participate / congratulate`",
+          "en": "After that pleasant conversation, the train was ready to depart from the station, and I arrived at my destination at last—a warm little hotel near the park. Going abroad means you will often encounter new habits and hear accents that are not familiar to you. London is famous for its diverse people, and every visitor brings a different background to the city. At first, I felt nervous and neither went out by myself nor talked much to strangers. Then I told myself that I could either stay in my room all week or go out to explore the streets! So I decided to participate in a small group walk and interact with both local residents and visitors from abroad. Day by day, I learned to adapt to the new schedule and adjust my listening to different ways of speaking. Before I left, my new friends smiled to congratulate me because I had used regular practice to overcome every early issue!",
+          "enMarkdown": "After that pleasant conversation, the train was ready to **depart** from the station, and I arrived at my **destination** at last—a warm little hotel near the park. Going abroad means you will often **encounter** new habits and hear accents that are not **familiar** to you. London is famous for its **diverse** people, and every visitor brings a different **background** to the city. At first, I felt nervous and neither went out by myself nor talked much to strangers. Then I told myself that I could either stay in my room all week or go out to **explore** the streets! So I decided to **participate** in a small group walk and **interact** with both local residents and visitors from abroad. Day by day, I learned to **adapt** to the new schedule and **adjust** my listening to different ways of speaking. Before I left, my new friends smiled to **congratulate** me because I had used regular practice to **overcome** every early issue!",
+          "zh": "那次愉快的交谈之后，火车准备从车站**出发**，我终于抵达了我的**目的地**——公园附近一家温暖的小旅馆。出国意味着你常常会**遇到**新习惯，并听到对你来说并不**熟悉的**口音。伦敦以**多元的**人群闻名，每位游客都给这座城市带来不同的**背景**。起初，我感到很紧张，既不独自出门，也不怎么和陌生人说话。接着我告诉自己：我要么整周都待在房间里，要么走出去**探索**街头！于是我决定**参加**一个小型徒步团，和当地居民以及外国游客都**互动**交流。日复一日，我学会了**适应**新的作息安排，也**调整**自己的听力去适应不同的说话方式。临走前，我的新朋友们微笑着向我**祝贺**，因为我靠规律的练习**克服**了最初的每一个难题！",
+          "grammarNotes": [
+            {
+              "title": "L25 关联连词三连击：`neither ... nor`、`either ... or`、`both ... and`",
+              "quote": "`neither went out by myself nor talked much to strangers` ｜ `either stay in my room all week or go out to explore the streets` ｜ `both local residents and visitors from abroad`",
+              "formula": "三组关联连词遵循同一条黄金铁律——**前后连接的成分必须语法对等**！ - `neither` + 过去式短语 `went out` ↔ `nor` + 过去式短语 `talked`（无 `didn't`，避免双重否定！）； - `either` + 动词原形 `stay` ↔ `or` + 动词原形 `go out`（共享前面的情态动词 `could`！）； - `both` + 名词短语 `local residents` ↔ `and` + 名词短语 `visitors from abroad`。",
+              "explain": ""
+            },
+            {
+              "title": "L25 并列句省略重复成分：让长句丝滑不啰嗦",
+              "quote": "`I learned to adapt to the new schedule and adjust my listening to different ways of speaking.`",
+              "formula": "共享同一个主语与 `learned to`，第二个动作 `adjust` 直接省去重复的 `I learned to`，读起来节奏紧凑，四级作文直接提分！",
+              "explain": ""
+            },
+            {
+              "title": "L20 + L22 旧语法联动：动名词作主语 + `participate in` 固定动介",
+              "quote": "`Going abroad means you will often encounter new habits` ｜ `decided to participate in a small group walk`",
+              "formula": "",
+              "explain": "动名词短语 `Going abroad` 作主语看作一件事，谓语动词用单数 **`means`**；同步复现顽固词 **`participate in`**（参加）、**`explore`**（探索）、**`congratulate`**（祝贺）——这三个词离 `3/3` 毕业只差最后一步！"
+            }
+          ],
+          "quickTests": [
+            {
+              "zh": "到达你的目的地",
+              "pattern": "arrive at your ______",
+              "tip": "易错：`des-ti-na-tion`"
+            },
+            {
+              "zh": "对这些街道很熟悉",
+              "pattern": "be ______ with these streets",
+              "tip": "易错：`fa-mil-iar`，结尾 `-iar`"
+            },
+            {
+              "zh": "适应新的时间表",
+              "pattern": "______ to a new schedule",
+              "tip": "易错：`a-dapt`，中间是 `a` 不是 `o`"
             }
           ]
         }

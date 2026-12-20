@@ -2,7 +2,7 @@
 // 供 今日复习.html / 听写自测器.html / 周期总课文.html 离线零延迟瞬播
 
 window.AUDIO_MANIFEST = {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "voice": "en-US-AvaNeural",
   "voiceLabel": "美音女声 AvaNeural（本地离线）",
   "words": {
@@ -240,7 +240,27 @@ window.AUDIO_MANIFEST = {
     "assist": "audio/words/assist.mp3",
     "response": "audio/words/response.mp3",
     "ensure": "audio/words/ensure.mp3",
-    "optimistic": "audio/words/optimistic.mp3"
+    "optimistic": "audio/words/optimistic.mp3",
+    "accent": "audio/words/accent.mp3",
+    "pronounce": "audio/words/pronounce.mp3",
+    "fluent": "audio/words/fluent.mp3",
+    "vocabulary": "audio/words/vocabulary.mp3",
+    "barrier": "audio/words/barrier.mp3",
+    "confuse": "audio/words/confuse.mp3",
+    "translate": "audio/words/translate.mp3",
+    "interpret": "audio/words/interpret.mp3",
+    "convey": "audio/words/convey.mp3",
+    "context": "audio/words/context.mp3",
+    "destination": "audio/words/destination.mp3",
+    "depart": "audio/words/depart.mp3",
+    "encounter": "audio/words/encounter.mp3",
+    "familiar": "audio/words/familiar.mp3",
+    "diverse": "audio/words/diverse.mp3",
+    "background": "audio/words/background.mp3",
+    "interact": "audio/words/interact.mp3",
+    "adapt": "audio/words/adapt.mp3",
+    "adjust": "audio/words/adjust.mp3",
+    "overcome": "audio/words/overcome.mp3"
   },
   "examples": {
     "improve": "audio/examples/improve.mp3",
@@ -477,7 +497,27 @@ window.AUDIO_MANIFEST = {
     "assist": "audio/examples/assist.mp3",
     "response": "audio/examples/response.mp3",
     "ensure": "audio/examples/ensure.mp3",
-    "optimistic": "audio/examples/optimistic.mp3"
+    "optimistic": "audio/examples/optimistic.mp3",
+    "accent": "audio/examples/accent.mp3",
+    "pronounce": "audio/examples/pronounce.mp3",
+    "fluent": "audio/examples/fluent.mp3",
+    "vocabulary": "audio/examples/vocabulary.mp3",
+    "barrier": "audio/examples/barrier.mp3",
+    "confuse": "audio/examples/confuse.mp3",
+    "translate": "audio/examples/translate.mp3",
+    "interpret": "audio/examples/interpret.mp3",
+    "convey": "audio/examples/convey.mp3",
+    "context": "audio/examples/context.mp3",
+    "destination": "audio/examples/destination.mp3",
+    "depart": "audio/examples/depart.mp3",
+    "encounter": "audio/examples/encounter.mp3",
+    "familiar": "audio/examples/familiar.mp3",
+    "diverse": "audio/examples/diverse.mp3",
+    "background": "audio/examples/background.mp3",
+    "interact": "audio/examples/interact.mp3",
+    "adapt": "audio/examples/adapt.mp3",
+    "adjust": "audio/examples/adjust.mp3",
+    "overcome": "audio/examples/overcome.mp3"
   },
   "stories": {
     "Cycle01-act1": "audio/stories/Cycle01-act1.mp3",
@@ -511,6 +551,8 @@ window.AUDIO_MANIFEST = {
     "Day008-L23-g1": "audio/readings/Day008-L23-g1.mp3",
     "Day008-L23-g2": "audio/readings/Day008-L23-g2.mp3",
     "Day009-L24-g1": "audio/readings/Day009-L24-g1.mp3",
-    "Day009-L24-g2": "audio/readings/Day009-L24-g2.mp3"
+    "Day009-L24-g2": "audio/readings/Day009-L24-g2.mp3",
+    "Day010-L25-g1": "audio/readings/Day010-L25-g1.mp3",
+    "Day010-L25-g2": "audio/readings/Day010-L25-g2.mp3"
   }
 };
