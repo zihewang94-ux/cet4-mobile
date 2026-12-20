@@ -9,7 +9,7 @@
 // ============================================================================
 
 window.STUDY_STATUS = {
-  updatedAt: "2026-12-19",
+  updatedAt: "2026-12-20",
   source: "01-学习进度与打卡总表.md",
 
   // ---------- 学习者画像与战略（AGENTS.md §1） ----------
@@ -47,7 +47,7 @@ window.STUDY_STATUS = {
     lessonsDone: 8, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
     wordsDone: 210, wordsTotal: 1670,
-    stubbornIn: 8, stubbornOut: 13,
+    stubbornIn: 5, stubbornOut: 16,
     lastR1Accuracy: null
   },
 
@@ -92,7 +92,7 @@ window.STUDY_STATUS = {
 
   // ---------- 今日三步（Cycle 02 S4：L24 It could be worse · Unit 1 结课总复习！） ----------
   todayPlan: {
-    note: "Cycle 02 · S3 已打卡（Day008-L23 盲听进阶 95.0%，仅错 feature，同日顽固词专练 7/7 100% 全员晋级！）！下一课（打卡日 #11）进入 Cycle 02 · S4（L24 It could be worse + Day009-L24，Unit 1 结课总复习），同时复习 Day007-L22 与 Day008-L23，且 opportunity/issue/solution 离毕业只差最后 1 步🏆！",
+    note: "2026-12-20 L24 模块 B 抽查已存档，顽固词专练盲听 8/8(100%)，opportunity / issue / solution 三词正式毕业🏆（累计毕业 16 词，在库仅剩 5 词）！现在直接进入模块 C：精读 Day009-L24 两段零超纲微短文并完成 20 词美音听写，贴回报告即可记 4/5 并自动预生成压轴课 Day010-L25！",
     modules: [
       {
         id: "A",

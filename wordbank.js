@@ -3,16 +3,13 @@
 // 词条字段：word, ipa, syllables, hint, pos, meaning, collocation, collocationZh, cloze, clozeZh, note
 
 window.WORDBANK = {
-  updatedAt: "2026-12-19",
+  updatedAt: "2026-12-20",
   stubbornWords: [
-    { word: "opportunity", streak: 2, wrongHistory: ["opportunnity"], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-19" },
-    { word: "issue", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-19" },
-    { word: "solution", streak: 2, wrongHistory: ["soulution"], lastMissedAt: "2026-12-17", lastPassedAt: "2026-12-19" },
-    { word: "rely", streak: 1, wrongHistory: ["relay"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-19" },
-    { word: "congratulate", streak: 1, wrongHistory: ["congratlate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-19" },
-    { word: "participate", streak: 1, wrongHistory: ["particupate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-19" },
-    { word: "explore", streak: 1, wrongHistory: [], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-19" },
-    { word: "feature", streak: 0, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "" }
+    { word: "rely", streak: 2, wrongHistory: ["relay"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
+    { word: "congratulate", streak: 2, wrongHistory: ["congratlate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
+    { word: "participate", streak: 2, wrongHistory: ["particupate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
+    { word: "explore", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
+    { word: "feature", streak: 1, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "2026-12-20" }
   ],
   decks: [
     {
