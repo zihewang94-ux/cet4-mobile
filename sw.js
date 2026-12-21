@@ -6,7 +6,7 @@
  * ============================================================================ */
 "use strict";
 
-const BUILD_VERSION = "cf93e632";
+const BUILD_VERSION = "7eca05ca";
 const SHELL_CACHE = "cet4-shell-v" + BUILD_VERSION;
 const AUDIO_CACHE = "cet4-audio-v1";
 const NETWORK_TIMEOUT_MS = 3000;

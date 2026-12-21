@@ -9,7 +9,7 @@
 // ============================================================================
 
 window.STUDY_STATUS = {
-  updatedAt: "2026-12-20",
+  updatedAt: "2026-12-21",
   source: "01-学习进度与打卡总表.md",
 
   // ---------- 学习者画像与战略（AGENTS.md §1） ----------
@@ -47,7 +47,7 @@ window.STUDY_STATUS = {
     lessonsDone: 9, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
     wordsDone: 230, wordsTotal: 1670,
-    stubbornIn: 6, stubbornOut: 16,
+    stubbornIn: 2, stubbornOut: 20,
     lastR1Accuracy: null
   },
 
@@ -84,16 +84,16 @@ window.STUDY_STATUS = {
       { deck: "Day003-L18", learnedOnDay: 3, nodes: { p1: "✅ 已完成（2026-12-13｜学习日 #4）", p2: "✅ 已完成（2026-12-14｜学习日 #5）", p4: "✅ 已完成（2026-12-16｜学习日 #7）" } },
       { deck: "Day004-L19", learnedOnDay: 4, nodes: { p1: "✅ 已完成（2026-12-14｜学习日 #5）", p2: "✅ 已完成（2026-12-15｜学习日 #6）", p4: "✅ 已完成（2026-12-17｜学习日 #8）" } },
       { deck: "Day005-L20", learnedOnDay: 5, nodes: { p1: "✅ 已完成（2026-12-15｜学习日 #6）", p2: "✅ 已完成（2026-12-16｜学习日 #7）", p4: "✅ 已完成（2026-12-18｜学习日 #9）" } },
-      { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "✅ 已完成（2026-12-18｜学习日 #9）", p2: "✅ 已完成（2026-12-19｜学习日 #10）", p4: "学习日 #12" } },
+      { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "✅ 已完成（2026-12-18｜学习日 #9）", p2: "✅ 已完成（2026-12-19｜学习日 #10）", p4: "✅ 已完成（2026-12-21｜学习日 #12）" } },
       { deck: "Day007-L22", learnedOnDay: 9, nodes: { p1: "✅ 已完成（2026-12-19｜学习日 #10）", p2: "✅ 已完成（2026-12-20｜学习日 #11）", p4: "学习日 #13" } },
-      { deck: "Day008-L23", learnedOnDay: 10, nodes: { p1: "✅ 已完成（2026-12-20｜学习日 #11）", p2: "学习日 #12", p4: "学习日 #14" } },
-      { deck: "Day009-L24", learnedOnDay: 11, nodes: { p1: "学习日 #12", p2: "学习日 #13", p4: "学习日 #15" } }
+      { deck: "Day008-L23", learnedOnDay: 10, nodes: { p1: "✅ 已完成（2026-12-20｜学习日 #11）", p2: "✅ 已完成（2026-12-21｜学习日 #12）", p4: "学习日 #14" } },
+      { deck: "Day009-L24", learnedOnDay: 11, nodes: { p1: "✅ 已完成（2026-12-21｜学习日 #12）", p2: "学习日 #13", p4: "学习日 #15" } }
     ]
   },
 
   // ---------- 今日三步（Cycle 02 S5：L25 Do the English speak English? · Unit 2 开篇 & 压轴课！） ----------
   todayPlan: {
-    note: "Cycle 02 · S4 已打卡（Day009-L24 盲听进阶 95.0%，第一组满分 10/10，第二组仅错 anxious，同日顽固词专练 8/8 100% 让 opportunity / issue / solution 毕业🏆）！下一课（打卡日 #12）进入 Cycle 02 · S5 压轴课（L25 Do the English speak English? + Day010-L25，Unit 2 开篇），同时复习 Day006-L21 / Day008-L23 / Day009-L24，且 rely / congratulate / participate / explore 四词离毕业只差最后 1 步！",
+    note: "今日（12-21）顽固词盲听 6/6（100%，1m），rely / congratulate / participate / explore 四词齐毕业🏆（在库仅剩 feature 2/3、anxious 1/3）！L25 模块 B 抽查已批改存档 05，现在冲刺模块 C：精读 Day010-L25（20 词）并完成听写，贴报告即满 Cycle 02 5/5 触发 R1 并自动生成 Cycle 02 五幕总课文！",
     modules: [
       {
         id: "A",

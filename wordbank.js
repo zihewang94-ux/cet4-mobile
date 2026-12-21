@@ -3,14 +3,10 @@
 // 词条字段：word, ipa, syllables, hint, pos, meaning, collocation, collocationZh, cloze, clozeZh, note
 
 window.WORDBANK = {
-  updatedAt: "2026-12-20",
+  updatedAt: "2026-12-21",
   stubbornWords: [
-    { word: "rely", streak: 2, wrongHistory: ["relay"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
-    { word: "congratulate", streak: 2, wrongHistory: ["congratlate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
-    { word: "participate", streak: 2, wrongHistory: ["particupate"], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
-    { word: "explore", streak: 2, wrongHistory: [], lastMissedAt: "2026-12-18", lastPassedAt: "2026-12-20" },
-    { word: "feature", streak: 1, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "2026-12-20" },
-    { word: "anxious", streak: 0, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "" }
+    { word: "feature", streak: 2, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "2026-12-21" },
+    { word: "anxious", streak: 1, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "2026-12-21" }
   ],
   decks: [
     {
