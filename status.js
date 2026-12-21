@@ -28,33 +28,33 @@ window.STUDY_STATUS = {
   card: {
     cycle: "Cycle 02",
     lessons: "L21–L25",
-    done: 4,
+    done: 5,
     target: 5,
-    reviewState: "未触发",           // 未触发 / 待跑 R1 / 待跑 R2
-    nextLesson: "L25 Do the English speak English?（Unit 2 开篇：并列句语序与关联连词）",
-    nextAudio: "../us/NCE2/25.Do the English Speak English.mp3",
-    nextDeck: "Day010-L25（#236–#255，固定 20 四级高频词，已预生成）",
-    nextDeckFile: "每日词单/Day010-L25.md",
+    reviewState: "待跑 R1",           // 未触发 / 待跑 R1 / 待跑 R2
+    nextLesson: "暂停新课 → 先完成 Cycle 02 R1（清算日）+ R2（跨周期防遗忘与输出日）",
+    nextAudio: "../us/NCE2/21.Mad or Not.mp3",
+    nextDeck: "Cycle 02 周期汇总（100 词，R1 全量听写）",
+    nextDeckFile: "周期总课文/Cycle02-L21-L25总课文.md",
     nextWordNo: "#256",
     valve: "正常🟢（Cycle 02 起固定 20 四级高频词 / 学习单元）｜模块 C ≤ 40 min｜贴报告顺手报耗时｜+7/+15 并入 R1/R2",
     overtimeCount: 0,
     overtimeLimit: 3,
-    studyDayIndex: 11              // 打卡日序号（学习日与 R1/R2 复习日完成均 +1，仅忙日跳过不动）
+    studyDayIndex: 12              // 打卡日序号（学习日与 R1/R2 复习日完成均 +1，仅忙日跳过不动）
   },
 
   // ---------- 总体进度仪表盘 ----------
   dashboard: {
-    lessonsDone: 9, lessonsTotal: 81,
+    lessonsDone: 10, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
-    wordsDone: 230, wordsTotal: 1670,
-    stubbornIn: 2, stubbornOut: 20,
+    wordsDone: 250, wordsTotal: 1670,
+    stubbornIn: 6, stubbornOut: 20,
     lastR1Accuracy: null
   },
 
   // ---------- 16 个滚动 Cycle 里程碑（01 中段总表） ----------
   cycles: [
     { id: "Cycle 01", lessons: "L16–L20", focus: "Unit 1 收尾起步（条件句、情态动词、have、动名词）", tier: "Tier 1 启动（150 核心词历史）", state: "已完结", done: 5, target: 5 },
-    { id: "Cycle 02", lessons: "L21–L25", focus: "Unit 1 结课(L24) → Unit 2 并列句(L25)", tier: "Tier 1（100 四级高频词）", state: "进行中", done: 4, target: 5 },
+    { id: "Cycle 02", lessons: "L21–L25", focus: "Unit 1 结课(L24) → Unit 2 并列句(L25)", tier: "Tier 1（100 四级高频词）", state: "待跑 R1", done: 5, target: 5 },
     { id: "Cycle 03", lessons: "L26–L30", focus: "Unit 2（状态动词、过去与现在完成时对比、冠词）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
     { id: "Cycle 04", lessons: "L31–L35", focus: "Unit 2（used to、比较结构、方位介词、多时态被动）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
     { id: "Cycle 05", lessons: "L36–L40", focus: "Unit 2（将来完成、过去完成、间接引语、第二类虚拟）", tier: "Tier 1（100 词）", state: "待开始", done: 0, target: 5 },
@@ -77,7 +77,7 @@ window.STUDY_STATUS = {
     perSession: "在 今日复习.html 极简卡片速刷到期词包 + 顽固错词，可全量听写或仅送模糊+顽固词听写；刷完顽固词务必贴报告推进跨日 3/3 毕业",
     dailyCap: "短周期日级自然控量，忙日可弹性顺延合并，零欠债",
     counting: "艾宾浩斯复习一律不递增 X/5；只有当日完整新词包听写才 +1",
-    studyDayIndex: 11,
+    studyDayIndex: 12,
     decks: [
       { deck: "Day001-L16", learnedOnDay: 1, nodes: { p1: "↩ 顺延（#2 未做，并入 #3 节点）", p2: "✅ 已完成（2026-12-12｜学习日 #3）", p4: "✅ 已完成（2026-12-14｜学习日 #5）" } },
       { deck: "Day002-L17", learnedOnDay: 2, nodes: { p1: "✅ 已完成（2026-12-12｜学习日 #3）", p2: "✅ 已完成（2026-12-13｜学习日 #4）", p4: "✅ 已完成（2026-12-15｜学习日 #6）" } },
@@ -87,38 +87,39 @@ window.STUDY_STATUS = {
       { deck: "Day006-L21", learnedOnDay: 8, nodes: { p1: "✅ 已完成（2026-12-18｜学习日 #9）", p2: "✅ 已完成（2026-12-19｜学习日 #10）", p4: "✅ 已完成（2026-12-21｜学习日 #12）" } },
       { deck: "Day007-L22", learnedOnDay: 9, nodes: { p1: "✅ 已完成（2026-12-19｜学习日 #10）", p2: "✅ 已完成（2026-12-20｜学习日 #11）", p4: "学习日 #13" } },
       { deck: "Day008-L23", learnedOnDay: 10, nodes: { p1: "✅ 已完成（2026-12-20｜学习日 #11）", p2: "✅ 已完成（2026-12-21｜学习日 #12）", p4: "学习日 #14" } },
-      { deck: "Day009-L24", learnedOnDay: 11, nodes: { p1: "✅ 已完成（2026-12-21｜学习日 #12）", p2: "学习日 #13", p4: "学习日 #15" } }
+      { deck: "Day009-L24", learnedOnDay: 11, nodes: { p1: "✅ 已完成（2026-12-21｜学习日 #12）", p2: "学习日 #13", p4: "学习日 #15" } },
+      { deck: "Day010-L25", learnedOnDay: 12, nodes: { p1: "学习日 #13", p2: "学习日 #14", p4: "学习日 #16" } }
     ]
   },
 
-  // ---------- 今日三步（Cycle 02 S5：L25 Do the English speak English? · Unit 2 开篇 & 压轴课！） ----------
+  // ---------- 今日三步（Cycle 02 R1 清算日｜满 5/5 自动触发！） ----------
   todayPlan: {
-    note: "今日（12-21）顽固词盲听 6/6（100%，1m），rely / congratulate / participate / explore 四词齐毕业🏆（在库仅剩 feature 2/3、anxious 1/3）！L25 模块 B 抽查已批改存档 05，现在冲刺模块 C：精读 Day010-L25（20 词）并完成听写，贴报告即满 Cycle 02 5/5 触发 R1 并自动生成 Cycle 02 五幕总课文！",
+    note: "Cycle 02 满 5/5 啦🎉！Day010-L25 盲听进阶 80.0%（16/20，听写 5m），同日顽固词专练盲听 6/6（100%）四词齐毕业（累计毕业 20 词🏆）！已自动暂停新课置「待跑 R1」并生成 Cycle 02 五幕周期总课文（1,172 词，100/100 词覆盖，0 超纲 + 美音音频）。下一学习日（#13）直接发「开始复习」进入 R1 清算日（同步复习 Day007-L22 / Day009-L24 / Day010-L25）！",
     modules: [
       {
         id: "A",
-        name: "模块 A · 新二 L25 网课 + 美音盲听跟读",
-        minutes: 55,
+        name: "R1 听读 · L21–L25 五课盲听 + Cycle 02 五幕总课文",
+        minutes: 35,
         items: [
-          "看完新二 L25《Do the English speak English?》网课，开启 Unit 2（并列句语序与关联连词 not only...but...as well / neither...nor / the English）",
-          "用 us/NCE2/25.Do the English Speak English.mp3 + .lrc 完成 10 分钟四步盲听跟读"
+          "一口气脱稿盲听 us/NCE2/ L21–L25 五课美音 MP3（约 6 分钟）",
+          "打开 周期总课文.html 边听自然美音边精读 Cycle 02 五幕总故事《跨越海峡的旅程》（100/100 全词 + L21–L25 全语法，点词弹详解）"
         ]
       },
       {
         id: "B",
-        name: "模块 B · 5 分钟抽查（先作答再批改）",
-        minutes: 5,
+        name: "R1 综合微测 · L21–L25 十题闭卷抽查",
+        minutes: 15,
         items: [
-          "在对话发「开始今日学习」或「学完 L25 了」，完成 Cycle02 抽查包 L25 的 3 道快题并存档 05"
+          "在对话发「开始复习」，闭卷完成 Cycle02 抽查包 R1 综合微测（每课 2 题，共 10 题）并存档 05"
         ]
       },
       {
         id: "C",
-        name: "模块 C · Day010-L25（20 四级高频词）+ 美音听写",
+        name: "R1 词汇清算 · Cycle 02 周期汇总全量听写（100 词）",
         minutes: 40,
         items: [
-          "精读 每日词单/Day010-L25.md 两段零超纲微短文 + 语法精讲（#236–#255，暗线复现 anxious / rely / feature / explore / participate / congratulate）",
-          "在 听写自测器.html 完成 Day010-L25 全部 20 词全拼写，把报告（附总耗时）贴回对话记满 5/5，暂停新课触发 R1 并生成 Cycle 02 总课文！"
+          "打开 听写自测器.html 选中「Cycle 02 周期汇总（100 词）」完成全量听写（统筹消化 +7 复盘）",
+          "把听写报告（附总耗时）贴回对话，错词入库 02，复核 <75% 减压阀并切换状态为「待跑 R2」！"
         ]
       }
     ]
@@ -126,15 +127,16 @@ window.STUDY_STATUS = {
 
   // ---------- 常用档案传送门（相对本文件所在目录） ----------
   links: [
+    { name: "📖 周期总课文（网页阅读器）", path: "周期总课文.html", tip: "Cycle 01（155 词）+ Cycle 02（100 词）五幕总故事，点词看详解 + 美音跟读" },
+    { name: "📜 Cycle 02 总课文（MD 档 · NEW）", path: "周期总课文/Cycle02-L21-L25总课文.md", tip: "1,172 词五幕连贯故事，100/100 词全覆盖 + L21–L25 全语法、0 超纲校验" },
     { name: "📅 今日复习道具", path: "今日复习.html", tip: "极简卡片墙 · 点卡片弹详解大卡 · 离线自然美音瞬播" },
-    { name: "🎧 听写自测器", path: "听写自测器.html", tip: "本地神经网络美音瞬播 · 音节卡片弹窗 + 例句中文详解" },
-    { name: "📄 Day010 词单（L25 · 下一课）", path: "每日词单/Day010-L25.md", tip: "Cycle 02 S5｜#236–#255 固定 20 四级高频词（Unit 2 开篇，已预生成，0 超纲）" },
+    { name: "🎧 听写自测器", path: "听写自测器.html", tip: "本地神经网络美音瞬播 · 支持 Cycle 02 周期汇总 100 词全量听写" },
+    { name: "📄 Day010 词单（L25 · 已打卡）", path: "每日词单/Day010-L25.md", tip: "已打卡 20 四级高频词（16/20 = 80.0%），错词 pronounce / destination / encounter / familiar" },
     { name: "📄 Day009 词单（L24 · 已打卡）", path: "每日词单/Day009-L24.md", tip: "已打卡 20 四级高频词（19/20 = 95.0%），错词 anxious" },
     { name: "📄 Day008 词单（L23 · 已打卡）", path: "每日词单/Day008-L23.md", tip: "已打卡 20 四级高频词（19/20 = 95.0%），错词 feature" },
     { name: "📄 Day007 词单（L22 · 已打卡）", path: "每日词单/Day007-L22.md", tip: "已打卡 20 四级高频词（16/20 = 80.0%），错词 rely / congratulate / participate / explore" },
     { name: "📄 Day006 词单（L21 · 已打卡）", path: "每日词单/Day006-L21.md", tip: "已打卡 20 四级高频词（18/20 = 90.0%），错词 issue / solution" },
     { name: "📝 Cycle 02 抽查包（L21–L25）", path: "新二抽查题库/Cycle02-L21-L25抽查包.md", tip: "Cycle 02 模块 B / R1 / R2 全套题库" },
-    { name: "📖 周期总课文（网页阅读器）", path: "周期总课文.html", tip: "Cycle 01 全 155 词 + L16–L20 全语法五幕总故事，点词看详解 + 美音跟读" },
     { name: "📜 Cycle 01 总课文（MD 档）", path: "周期总课文/Cycle01-L16-L20总课文.md", tip: "1,260 词五幕连贯故事，155/155 全词覆盖、0 超纲校验" },
     { name: "📄 Day001 词单（L16）", path: "每日词单/Day001-L16.md", tip: "已打卡 35 词（30 核心 + 历史 5 必加）" },
     { name: "📄 Day002 词单（L17）", path: "每日词单/Day002-L17.md", tip: "已打卡 30 词（29/30 = 96.7%），错词 patient" },

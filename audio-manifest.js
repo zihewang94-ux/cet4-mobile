@@ -2,7 +2,7 @@
 // 供 今日复习.html / 听写自测器.html / 周期总课文.html 离线零延迟瞬播
 
 window.AUDIO_MANIFEST = {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "voice": "en-US-AvaNeural",
   "voiceLabel": "美音女声 AvaNeural（本地离线）",
   "words": {
@@ -525,7 +525,13 @@ window.AUDIO_MANIFEST = {
     "Cycle01-act3": "audio/stories/Cycle01-act3.mp3",
     "Cycle01-act4": "audio/stories/Cycle01-act4.mp3",
     "Cycle01-act5": "audio/stories/Cycle01-act5.mp3",
-    "Cycle01-full": "audio/stories/Cycle01-full.mp3"
+    "Cycle01-full": "audio/stories/Cycle01-full.mp3",
+    "Cycle02-act1": "audio/stories/Cycle02-act1.mp3",
+    "Cycle02-act2": "audio/stories/Cycle02-act2.mp3",
+    "Cycle02-act3": "audio/stories/Cycle02-act3.mp3",
+    "Cycle02-act4": "audio/stories/Cycle02-act4.mp3",
+    "Cycle02-act5": "audio/stories/Cycle02-act5.mp3",
+    "Cycle02-full": "audio/stories/Cycle02-full.mp3"
   },
   "readings": {
     "Day001-L16-g1": "audio/readings/Day001-L16-g1.mp3",

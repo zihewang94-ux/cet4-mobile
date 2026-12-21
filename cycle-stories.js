@@ -3,7 +3,7 @@
 // 每次周期满额触发 R1 时新增本周期总课文，改完必跑：node --check 四级备考学习档案/cycle-stories.js
 
 window.CYCLE_STORIES = {
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-21",
   cycles: [
     {
       id: "Cycle 01",
@@ -252,6 +252,252 @@ window.CYCLE_STORIES = {
               title: "L20 难点②｜understand（听/读懂字面）vs realize（意识到事实）& be aware of",
               quote: "I could understand many single words, yet I did not realize how much a quiet mind could influence my work, and I was not aware of ...",
               explain: "understand 对语言文字，realize 与 be aware of 对事实真相；并巩固 without catching anything（含否定词配 anything 避免双重否定）。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "Cycle 02",
+      slug: "Cycle02",
+      lessons: "L21–L25",
+      title: "A Journey Across the Channel",
+      titleZh: "跨越海峡的旅程",
+      subtitle: "Cycle 02 终极总课文 · 五幕连贯故事 · 100% 覆盖全部 100 个四级高频词 + L21–L25 全部核心语法与 Unit 1 结课/Unit 2 开篇要点 · 程序校验 0 超纲",
+      wordCount: 1172,
+      targetWordCount: 100,
+      decksIncluded: ["Day006-L21", "Day007-L22", "Day008-L23", "Day009-L24", "Day010-L25"],
+      fullAudioId: "Cycle02-full",
+      grammarOverview: [
+        "L21：含情态动词与完成时的被动语态（could be heard / must have been driven / have been told / will be replaced / must be taken）、drive 多义、home vs house",
+        "L22：动词 + of / from / in / on 四大介词固定搭配（dream/approve/consist of, differ/recover from, believe/participate/invest in, comment/congratulate/concentrate/rely on）、过去进行时背景 + 过去时动作",
+        "L23：There is / There will be vs It is（指代 / 距离 / 形式主语）、综合复习 KS12–21（间接引语时态后移、主将从现、过去完成时、一般过去被动、must be 推测）",
+        "L24：Unit 1 总复习（过去完成时 + 过去被动省略主语、进行时表抱怨、What 感叹句可数/不可数、等价否定 nothing/no、可分短语动词代词夹中间 taken it off / put it on、单复数所有格、Everybody 配单数）",
+        "L25：Unit 2 开篇并列句语序与关联连词（not only...but...as well / neither...nor 忌双重否定 / either...or / both...and）、省略重复主语、the English（复数）vs English（不可数单数）"
+      ],
+      acts: [
+        {
+          act: 1,
+          audioId: "Cycle02-act1",
+          lesson: "L21 Mad or not?",
+          deckId: "Day006-L21",
+          title: "Act 1: The Airport Near the Old Town",
+          titleZh: "第一幕：老镇旁的机场",
+          grammarTag: "L21 情态动词与完成时被动 · must have been driven · drive 多义 · home vs house",
+          targetWords: [
+            "environment", "pollution", "community", "local", "resident", "location", "nearby", "disturb", "affect", "issue",
+            "major", "concern", "impact", "policy", "measure", "protect", "prevent", "replace", "quality", "solution"
+          ],
+          paragraphs: [
+            {
+              en: "Last autumn, Aunt Jennifer invited me to visit her old town in England. However, a big airport had been built in a nearby location, so passing planes could be heard night and day! The loud noise was slowly driving my aunt mad, and the local environment had been badly affected by heavy air and noise pollution. Over a hundred residents must have been driven away from their homes, because the terrible noise would disturb their sleep every night. This was soon a major issue and a serious concern for the whole community.",
+              zh: "去年秋天，珍妮弗姨妈邀我去探访她在英国住的老镇。然而，附近的一处地点建起了一座大机场，日夜都能听见呼啸而过的飞机！刺耳的噪音快把姨妈逼疯了，当地的环境也因严重的空气和噪音污染受到了极大影响。肯定有一百多位居民已经被迫离开家园，因为每晚可怕的噪音都会打扰他们的睡眠。这很快成了整个社区的重大议题和严重担忧。"
+            },
+            {
+              en: "\"Someone has offered me a large sum of money to leave, and I have been told that this old house will be knocked down and replaced by a new road next year,\" Aunt Jennifer said when we walked straight home from the town hall. \"Still, I believe that the impact of the noise can be reduced if a strict new policy is made.\" At the meeting that evening, people decided that effective measures must be taken right away to protect the town and prevent the noise from hurting the quality of every home. At last, the town office promised to find a better solution before winter!",
+              zh: "「有人出了一大笔钱让我搬走，而且我被告知这栋老房子明年将被拆毁，被一条新公路取代，」我们从镇公所径直走回家时，珍妮弗姨妈说道，「但我仍然相信，只要制定严格的新政策，噪音的影响是可以降低的。」在当晚的会议上，人们决定必须立刻采取有效措施来保护小镇，并阻止噪音损害每户人家的生活质量。最后，镇公所承诺会在入冬前找到更好的解决办法！"
+            }
+          ],
+          grammarNotes: [
+            {
+              title: "L21 核心①｜含情态动词的被动语态（情态动词 + be + 过去分词）",
+              quote: "passing planes could be heard / will be knocked down and replaced / can be reduced / effective measures must be taken",
+              explain: "情态动词后永远接原形 be，绝不能写 *must taken 或 *can are reduced；四级作文高频模板句 measures must be taken。"
+            },
+            {
+              title: "L21 核心②｜完成时被动 & 过去肯定推测被动（must have been + 过去分词）",
+              quote: "had been built / had been badly affected / I have been told / Over a hundred residents must have been driven away",
+              explain: "推测过去肯定已经被迫发生的事必须用 must + have + been + 过去分词，千万不能漏掉 been！"
+            },
+            {
+              title: "L21 难点①｜drive 多义（逼疯 vs 驱赶）",
+              quote: "driving my aunt mad（逼疯）｜driven away from their homes（驱赶、逼离）",
+              explain: "drive sb. + 形容词 = 把某人逼成某种状态；drive sb. away/back/out = 驱赶。"
+            },
+            {
+              title: "L21 难点②｜home（情感家园/副词）vs house（物理建筑）",
+              quote: "walked straight home / from their homes vs this old house",
+              explain: "home 作地点副词时（go/walk home）不加 to 和冠词；house 指具体建筑，是普通可数名词。"
+            }
+          ]
+        },
+        {
+          act: 2,
+          audioId: "Cycle02-act2",
+          lesson: "L22 A glass envelope",
+          deckId: "Day007-L22",
+          title: "Act 2: A Glass Envelope Across the Sea",
+          titleZh: "第二幕：飘过海峡的玻璃信封",
+          grammarTag: "L22 动词 + of/from/in/on 固定搭配全家桶 · 过去进行时背景 + 过去时动作 · 介词后 V-ing",
+          targetWords: [
+            "rely", "concentrate", "congratulate", "comment", "consist", "approve", "differ", "recover", "participate", "invest",
+            "communicate", "contact", "respond", "deliver", "connection", "culture", "trust", "positive", "explore", "promote"
+          ],
+          paragraphs: [
+            {
+              en: "The next morning, my friend Jane received a surprising letter from a girl of her own age in Holland! Last year, we were travelling across the Channel on a quiet ship when Jane put a piece of paper with her name and address on it into a glass bottle and threw it into the sea. She never dreamed of receiving an answer, yet that bottle really helped two strangers communicate! Both girls wrote a warm comment on how exciting this surprising connection felt. Jane's family smiled to congratulate her on making a new friend, and they all began to approve of her plan to stay in contact with the girl by post. \"My new friend's usual days may differ from mine in many ways,\" Jane said, \"and her letters consist of lovely stories about Dutch culture!\"",
+              zh: "第二天早上，我的朋友简收到了来自荷兰一位同龄女孩的惊喜来信！去年，我们正乘着一艘安静的船横渡英吉利海峡，简把一张写着自己姓名和地址的纸条塞进玻璃瓶扔进了大海。她做梦也没想到会收到回信，可那只瓶子真的帮两个陌生人沟通了起来！两个女孩都热情地评论了这段意外联系有多令人兴奋。简的家人们微笑着祝贺她交到新朋友，也都开始赞成她通过邮政和女孩保持联系的计划。「我新朋友的日常在很多方面都不同于我，」简说，「而且她的信里全都是关于荷兰文化的可爱故事！」"
+            },
+            {
+              en: "Because the sea post took too long, Jane began to write through the post office so it would deliver every letter on time. \"Writing letters helps me concentrate on English and recover from exam stress,\" she laughed. She wanted to participate in a small school writing club and invest more time in reading letters from abroad. \"When you respond quickly and keep a positive attitude, it is easy to win true trust,\" Jane told me. \"I really believe in honest friends, and you can always rely on a good friend! Letters promote a warm feeling and allow young people to explore a whole new world.\"",
+              zh: "因为漂流瓶邮递太慢了，简开始通过邮局寄信，这样邮局就能准时投递每一封信。「写信帮我专注于英语，还能从考试压力中恢复过来，」她笑着说。她还想参加学校的一个小型写作社团，并投入更多时间阅读海外来信。「只要你迅速回应并保持积极的态度，就很容易赢得真正的信任，」简告诉我，「我真心相信诚实的朋友，你也永远可以依靠一位好朋友！书信能促进温暖的情谊，让年轻人去探索一个全新的世界。」"
+            }
+          ],
+          grammarNotes: [
+            {
+              title: "L22 核心①｜动词 + of / from 固定搭配组",
+              quote: "dreamed of receiving / approve of / consist of ｜ received ... from / differ from / recover from",
+              explain: "of 常表想到、赞成或构成；from 常表来源、差异、恢复或阻止（prevent/protect from）。"
+            },
+            {
+              title: "L22 核心②｜动词 + in / on 固定搭配组",
+              quote: "participate in / invest ... in / believe in ｜ comment on / congratulate her on making / concentrate on / rely on",
+              explain: "in 表参与、投入或信任；on 表依靠、专注、评论、祝贺或坚持，四级高频必背词块！"
+            },
+            {
+              title: "L22 联动①｜过去进行时搭背景 + 一般过去时引出瞬间动作",
+              quote: "we were travelling across the Channel ... when Jane put ... into a glass bottle and threw it into the sea.",
+              explain: "were travelling（be + V-ing，绝不写成 *were travel）表持续背景，put / threw 表瞬间动作，into 表由外向内的动态。"
+            },
+            {
+              title: "L22 联动②｜介词后动词一律变 -ing（联动 L20）",
+              quote: "dreamed of receiving / congratulate her on making / invest more time in reading",
+              explain: "凡是介词（of / on / in / from）后面接动词，必须变成动名词 V-ing。"
+            }
+          ]
+        },
+        {
+          act: 3,
+          audioId: "Cycle02-act3",
+          lesson: "L23 A new house",
+          deckId: "Day008-L23",
+          title: "Act 3: The Modern House in a Quiet District",
+          titleZh: "第三幕：静谧社区的新居",
+          grammarTag: "L23 There is vs It is（存在/指代/距离/形式主语）· KS12–21 综合复习",
+          targetWords: [
+            "construct", "project", "structure", "facility", "region", "urban", "rural", "expand", "feature", "transform",
+            "convenient", "advantage", "access", "practical", "suitable", "unique", "style", "demand", "resource", "trend"
+          ],
+          paragraphs: [
+            {
+              en: "That afternoon, Aunt Jennifer said, \"I had a letter from my sister yesterday. In her letter, she said that she would come back to England next spring. If she comes, she will get a big surprise!\" She took me to see a new house project five miles away from the airport. Work on the house had begun before her sister left, and the main structure was completed five months ago. \"There is a lovely garden behind the house, and it is the only modern building in this quiet region,\" my aunt smiled. \"It is five miles from the busy urban centre, yet it is still near peaceful rural villages. Look at its unique style—it must be the brightest house on this street! A special feature is its large glass wall, and there will be new sports facilities across the road soon.\"",
+              zh: "那天下午，珍妮弗姨妈说：「我昨天收到了妹妹的来信。她在信里说明年春天要回英国。如果她来了，一定会大吃一惊！」她带我去看离机场五英里远的一处新住宅项目。房子在她妹妹离开前就已动工，主体结构在五个月前完工。「房子后面有一个漂亮的花园，它是这个安静区域里唯一的现代建筑，」姨妈笑着说，「这里离繁忙的城市中心有五英里，却依然靠近宁静的乡村村落。看看它独特的风格——这一定是整条街上最明亮的房子！一个特别的特征是它那面宽大的玻璃墙，而且马路对面很快就会建起新的体育设施。」"
+            },
+            {
+              en: "It is convenient to live here because there is easy access to trains and buses. My aunt told me that local workers wanted to construct cleaner houses and transform old streets without wasting important resources. \"There is a growing demand for green houses,\" she explained. \"This new trend brings a great advantage: families can expand their living rooms in a practical way, and every room is suitable for both reading and leisure. It is a pity that my sister could not see it earlier, but she will love it!\"",
+              zh: "住在这里很方便，因为乘坐火车和公交都有便捷的通道。姨妈告诉我，当地工人们希望在不浪费重要资源的前提下建造更环保的住宅，并彻底改造老街道。「人们对绿色住宅的需求正在增长，」她解释道，「这一新趋势带来了一个显著优势：家庭可以以实用的方式扩展起居空间，每个房间既适合阅读也适合休闲。真遗憾我妹妹没能早点看到它，不过她一定会爱上这里的！」"
+            }
+          ],
+          grammarNotes: [
+            {
+              title: "L23 难点①｜There be（存在）vs It is（指代 / 距离）",
+              quote: "There is a lovely garden ... and it is the only modern building / It is five miles from the busy urban centre / there will be new sports facilities",
+              explain: "某处存在用 There is/are/will be；指代具体事物或谈论天气、时间、距离一律用 It is（绝不说 *There are five miles）！"
+            },
+            {
+              title: "L23 难点②｜It is 形式主语高分句型",
+              quote: "It is convenient to live here / It is a pity that my sister could not see it earlier",
+              explain: "It is + 形容词 + to do sth. 与 It is a pity that ... 是四级作文最稳妥的高分句型。"
+            },
+            {
+              title: "L23 核心①｜间接引语时态后移 + 主将从现",
+              quote: "she said that she would come back ... If she comes, she will get a big surprise!",
+              explain: "主句过去时 said 触发 will 后移为 would；真实条件句 if 从句用一般现在时 comes，主句用 will get。"
+            },
+            {
+              title: "L23 核心②｜过去完成时 + 一般过去被动 + have 替代 receive",
+              quote: "I had a letter from my sister / Work on the house had begun before her sister left, and the main structure was completed five months ago.",
+              explain: "先于过去动作 left 的动工用 had begun；五个月前完工（有明确过去时间点）用一般过去时被动 was completed。"
+            }
+          ]
+        },
+        {
+          act: 4,
+          audioId: "Cycle02-act4",
+          lesson: "L24 It could be worse",
+          deckId: "Day009-L24",
+          title: "Act 4: It Could Be Worse at the Hotel",
+          titleZh: "第四幕：旅馆里的不幸中之万幸",
+          grammarTag: "L24 Unit 1 总复习 · What 感叹句 · 可分短语代词夹中间 · 等价否定 · 所有格 · Everybody 单数",
+          targetWords: [
+            "sincere", "moral", "principle", "integrity", "generous", "loyal", "forgive", "innocent", "apologize", "blame",
+            "incident", "anxious", "panic", "property", "security", "investigate", "assist", "response", "ensure", "optimistic"
+          ],
+          paragraphs: [
+            {
+              en: "That evening, I went back to my hotel, entered the manager's office, and sat down. I had just lost fifty pounds, so I felt very anxious and began to panic! I had searched my room and found nothing at all—there was no money left in my pocket. \"Everyone's losing money these days,\" the manager said sadly. \"What a terrible incident!\" I started to complain about this wicked world, but was interrupted by a knock at the door. A young girl walked in and put an envelope on the desk. \"Look at this,\" she said. \"I found it outside this gentleman's room and brought it here at once! Protecting visitors' property and keeping hotel security high is our first principle.\"",
+              zh: "那天晚上，我回到旅馆，走进经理办公室坐了下来。我刚丢了五十英镑，感到非常焦虑，开始惊慌失措！我翻遍了房间却什么也没找到——口袋里一分钱也不剩了。「近来人人都在丢钱，」经理难过地说，「真是一起糟糕的风波！」我刚要开始抱怨这个恶劣的世界，就被一阵敲门声打断了。一位年轻女孩走了进来，把一个信封放在桌上。「看看这个，」她说，「我在那位先生的房门外捡到的，立刻就送过来了！保护客人的财物、保持高水准的旅馆安保是我们的第一原则。」"
+            },
+            {
+              en: "The manager smiled and gave a quick response: \"Everybody in our hotel is ready to assist visitors and ensure they have a peaceful stay here. We always investigate every lost thing carefully, and I knew you must never blame an innocent worker before knowing the whole story!\" I felt sorry for my quick words and wanted to apologize right away. The girl was so generous and loyal to her duty that she smiled to forgive me at once. \"It's a moral duty we carry every day,\" she said with a sincere smile. What great integrity! My coat was wet, so I had taken it off earlier; now I put it on again, feeling warm and optimistic: \"Well, it could be worse—there is still some honesty in this world!\"",
+              zh: "经理微笑着迅速作出回应：「我们旅馆的每个人都随时准备协助客人，确保大家在这里住得安心。我们总会仔细调查每一件失物，我也深知在弄清全貌前绝不能责怪一位无辜的员工！」我为自己刚才草率的话感到愧疚，想立刻道歉。女孩既宽宏大度又忠于职守，微笑着立刻原谅了我。「这是我们每天肩负的道德责任，」她带着真诚的笑容说。多么高尚的正直品质啊！我的外套湿了，刚才已经脱了下来；现在我重新穿上它，内心重燃温暖与乐观：「嗯，情况本来可能会更糟——这世界上还是有诚实可言的！」"
+            }
+          ],
+          grammarNotes: [
+            {
+              title: "L24 核心①｜过去完成时 + 过去被动省略主语 + 进行时表抱怨",
+              quote: "I had just lost fifty pounds ... started to complain about this wicked world, but was interrupted by a knock at the door / Everyone's losing money these days",
+              explain: "to 不定式后永远接原形（to complain）；被动是 was + 过去分词（绝不插 a）；现在进行时配 these days 可带出抱怨感。"
+            },
+            {
+              title: "L24 难点①｜What 感叹句（可数 vs 不可数）与等价否定",
+              quote: "What a terrible incident!（可数单数加 a）｜What great integrity!（不可数不加 a）｜found nothing at all / there was no money left",
+              explain: "不可数名词前绝不加 a；用了否定词 nothing / no 后动词改肯定形式，杜绝双重否定。"
+            },
+            {
+              title: "L24 难点②｜可分短语动词遇代词 it 必须夹中间",
+              quote: "I had taken it off earlier; now I put it on again",
+              explain: "take off / put on 遇代词 it / them 时必须夹在中间（taken it off / put it on），绝不说 *put on it。"
+            },
+            {
+              title: "L24 难点③｜单复数所有格 + Everybody 永远配单数",
+              quote: "the manager's office / visitors' property / Everybody in our hotel is ready",
+              explain: "单数名词加 's，规则 -s 复数直接加撇号 '；everybody / everyone / everything 语法上永远当单数配 is。"
+            }
+          ]
+        },
+        {
+          act: 5,
+          audioId: "Cycle02-act5",
+          lesson: "L25 Do the English speak English?",
+          deckId: "Day010-L25",
+          title: "Act 5: Do the English Speak English?",
+          titleZh: "第五幕：英国人讲的是英语吗？",
+          grammarTag: "L25 Unit 2 开篇 · 并列句与关联连词四大金刚 · neither...nor 防双重否定 · the English vs English",
+          targetWords: [
+            "accent", "pronounce", "fluent", "vocabulary", "barrier", "confuse", "translate", "interpret", "convey", "context",
+            "destination", "depart", "encounter", "familiar", "diverse", "background", "interact", "adapt", "adjust", "overcome"
+          ],
+          paragraphs: [
+            {
+              en: "On the last day of my trip, I arrived in London at last. My train was ready to depart for my next destination, and I did not know the way to the right platform, so I asked a friendly porter for help. I tried to speak fluent English and used my best vocabulary to convey my question. I not only spoke very carefully, but tried to pronounce every word clearly as well! However, my words seemed to confuse him, and he answered me with a special local accent. He spoke neither slowly nor clearly, so I could not interpret a single sentence at first. In that busy context, I felt a big language barrier between us. I stopped trying to translate every word in my mind, and instead I watched his kind smile and hand signs.",
+              zh: "旅程的最后一天，我终于抵达了伦敦。我的火车正准备出发前往下一个目的地，我不知道去正确站台的路，便向一位友善的搬运工求助。我试着说一口流利的英语，并使出我最好的词汇去传达问题。我不仅说得非常仔细，而且努力把每个词都发音清晰！然而，我的话似乎让他很困惑，他带着浓重的当地口音回答了我。他说得既不慢也不清楚，所以我一开始一句也没法理解。在那个繁忙的语境里，我感到我们之间隔着一道巨大的语言障碍。我不再试着在脑海里逐个翻译单词，转而观察他善意的微笑和手势。"
+            },
+            {
+              en: "Travelling abroad means you will often encounter habits and voices that are not familiar to you. London is full of diverse people, and every visitor brings a different background to the city. Standing at the station, I told myself that I could either stay silent by myself or go out and interact with both local people and visitors from other countries! Slowly, I learned to adapt to the local speed and adjust my listening to different ways of speaking. With regular practice, anyone can overcome early issues. Before my train left, I laughed at the famous joke: in England, the English understand each other well, while English is an exciting language that brings the whole world together!",
+              zh: "出国旅行意味着你常常会遇到对你来说并不熟悉的习惯和口音。伦敦汇聚了多元的人群，每位游客都给这座城市带来不同的背景。站在车站里，我告诉自己：我要么独自保持沉默，要么走出去和当地人以及各国游客都互动交流！渐渐地，我学会了适应当地的语速，也调整自己的听力去跟上不同的表达方式。只要保持规律练习，任何人都能克服初期的难题。火车开动前，我想起那个著名的笑话不禁笑出声来：在英国，英国人彼此都能听懂对方，而英语是一门把全世界联结在一起的迷人语言！"
+            }
+          ],
+          grammarNotes: [
+            {
+              title: "L25 核心①｜not only ... but ... as well 与省略重复主语",
+              quote: "I not only spoke very carefully, but tried to pronounce every word clearly as well!",
+              explain: "前后连接结构对等的动词短语，且共享主语 I 时后半句省去重复主语，句子凝练高级。"
+            },
+            {
+              title: "L25 核心②｜neither ... nor ... 严禁双重否定",
+              quote: "He spoke neither slowly nor clearly, so I could not interpret a single sentence at first.",
+              explain: "neither ... nor 自带否定含义，谓语必须用肯定形式（spoke），绝不能写成 *did not speak neither...。"
+            },
+            {
+              title: "L25 核心③｜either ... or & both ... and 成分严格对等",
+              quote: "either stay silent by myself or go out and interact with both local people and visitors from other countries",
+              explain: "either/or 连接两个原形动词短语（共享 could）；both/and 连接两个名词短语。"
+            },
+            {
+              title: "L25 考点④｜the English（复数）vs English（不可数单数）",
+              quote: "the English understand each other well, while English is an exciting language",
+              explain: "加 the 指「英国人这一群体」永远配复数动词（understand）；光杆指「英语这门语言」不可数永远配单数动词（is）！"
             }
           ]
         }

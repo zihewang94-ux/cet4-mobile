@@ -6,7 +6,11 @@ window.WORDBANK = {
   updatedAt: "2026-12-21",
   stubbornWords: [
     { word: "feature", streak: 2, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "2026-12-21" },
-    { word: "anxious", streak: 1, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "2026-12-21" }
+    { word: "anxious", streak: 1, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "2026-12-21" },
+    { word: "pronounce", streak: 0, wrongHistory: ["pronource"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
+    { word: "destination", streak: 0, wrongHistory: ["diatination"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
+    { word: "encounter", streak: 0, wrongHistory: ["incounter"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
+    { word: "familiar", streak: 0, wrongHistory: ["familiry"], lastMissedAt: "2026-12-21", lastPassedAt: "" }
   ],
   decks: [
     {

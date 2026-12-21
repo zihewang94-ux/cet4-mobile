@@ -1,6 +1,6 @@
 {
-  "version": "7eca05ca",
-  "builtAt": "2026-12-21T10:17:25.198Z",
+  "version": "5da442a4",
+  "builtAt": "2026-12-21T11:25:15.873Z",
   "wordbankUpdatedAt": "2026-12-21",
   "statusUpdatedAt": "2026-12-21",
   "shellFiles": [
@@ -31,8 +31,8 @@
     "./audio-engine.js"
   ],
   "audio": {
-    "count": 542,
-    "totalBytes": 19894896,
+    "count": 548,
+    "totalBytes": 24776928,
     "urls": [
       "audio/words/ability.mp3",
       "audio/words/accent.mp3",
@@ -550,6 +550,12 @@
       "audio/stories/Cycle01-act4.mp3",
       "audio/stories/Cycle01-act5.mp3",
       "audio/stories/Cycle01-full.mp3",
+      "audio/stories/Cycle02-act1.mp3",
+      "audio/stories/Cycle02-act2.mp3",
+      "audio/stories/Cycle02-act3.mp3",
+      "audio/stories/Cycle02-act4.mp3",
+      "audio/stories/Cycle02-act5.mp3",
+      "audio/stories/Cycle02-full.mp3",
       "audio/readings/Day001-L16-g1.mp3",
       "audio/readings/Day001-L16-g2.mp3",
       "audio/readings/Day001-L16-g3.mp3",
