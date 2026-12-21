@@ -241,11 +241,14 @@
     var isImmersive = isTabActive && state.phase === "practice" && state.mode !== "preview" && state.activeWords.length > 0;
     var bottomNav = document.getElementById("bottomNav");
     var exitBtn = document.getElementById("exitImmersiveBtn");
+    var searchBtn = document.getElementById("searchOpenBtn");
     var mPrefs = App.loadMobilePrefs();
 
     if (isImmersive) {
       if (bottomNav) bottomNav.classList.add("hidden");
       if (exitBtn) exitBtn.classList.remove("hidden");
+      if (searchBtn) searchBtn.classList.add("hidden");
+      if (App.Search && App.Search.isOpen()) App.Search.close();
       if (mPrefs.keyboardMode === "builtin") {
         var curItem = state.activeWords[state.currentIndex] || {};
         App.Keyboard.mount(document.getElementById("keyboardDock"), {
@@ -290,6 +293,7 @@
     } else {
       if (bottomNav) bottomNav.classList.remove("hidden");
       if (exitBtn && isTabActive) exitBtn.classList.add("hidden");
+      if (searchBtn) searchBtn.classList.remove("hidden");
       App.Keyboard.hide();
     }
   }

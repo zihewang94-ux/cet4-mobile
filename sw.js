@@ -6,7 +6,7 @@
  * ============================================================================ */
 "use strict";
 
-const BUILD_VERSION = "bb8cd28b";
+const BUILD_VERSION = "cf93e632";
 const SHELL_CACHE = "cet4-shell-v" + BUILD_VERSION;
 const AUDIO_CACHE = "cet4-audio-v1";
 const NETWORK_TIMEOUT_MS = 3000;
@@ -28,6 +28,7 @@ const FALLBACK_SHELL_URLS = [
   "./mobile/js/dictation.js",
   "./mobile/js/readings.js",
   "./mobile/js/dashboard.js",
+  "./mobile/js/search.js",
   "./mobile/js/offline.js",
   "./mobile/js/app.js",
   "./mobile/icons/icon-192.png",

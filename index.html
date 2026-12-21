@@ -33,6 +33,7 @@
       </div>
       <div class="top-actions">
         <button type="button" class="net-pill" id="netStatusPill" title="网络与离线缓存状态">🟢 在线</button>
+        <button type="button" class="icon-btn" id="searchOpenBtn" aria-label="搜索单词" title="搜索词库（中/英）">🔍</button>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切换护眼深色模式" title="切换护眼主题">🌙</button>
       </div>
     </header>
@@ -74,6 +75,36 @@
     </nav>
   </div>
 
+  <!-- Global Word Search Overlay (sits below Bottom Sheet z-index 90) -->
+  <dialog id="searchOverlay" class="search-overlay" aria-labelledby="searchDialogTitle">
+    <div class="search-shell">
+      <h1 id="searchDialogTitle" class="sr-only">搜索四级词库</h1>
+      <div class="search-header">
+        <form id="searchForm" class="search-bar-form" role="search">
+          <label for="wordSearchInput" class="sr-only">输入英文单词、中文释义或搭配</label>
+          <div class="search-input-box">
+            <span class="search-input-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="wordSearchInput"
+              class="search-input"
+              placeholder="搜英文 / 中文 / 搭配 / 近似拼写..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <button type="button" class="search-clear-btn hidden" id="searchClearBtn" aria-label="清空输入">✕</button>
+          </div>
+          <button type="button" class="search-cancel-btn" id="searchCancelBtn">取消</button>
+        </form>
+        <div class="h-scroll search-filter-bar" id="searchFilterBar" aria-label="快捷筛选"></div>
+      </div>
+      <div class="search-results-wrap" id="searchResultsWrap"></div>
+    </div>
+  </dialog>
+
   <!-- Reusable Bottom Sheet -->
   <div id="sheetBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="bottom-sheet" id="bottomSheet">
@@ -107,6 +138,7 @@
   <script src="./mobile/js/dictation.js"></script>
   <script src="./mobile/js/readings.js"></script>
   <script src="./mobile/js/dashboard.js"></script>
+  <script src="./mobile/js/search.js"></script>
   <script src="./mobile/js/offline.js"></script>
   <script src="./mobile/js/app.js"></script>
 </body>

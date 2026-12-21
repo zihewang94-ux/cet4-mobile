@@ -1,6 +1,6 @@
 {
-  "version": "bb8cd28b",
-  "builtAt": "2026-12-20T10:56:53.510Z",
+  "version": "cf93e632",
+  "builtAt": "2026-12-21T09:06:37.654Z",
   "wordbankUpdatedAt": "2026-12-20",
   "statusUpdatedAt": "2026-12-20",
   "shellFiles": [
@@ -19,7 +19,8 @@
     "./mobile/js/keyboard.js",
     "./mobile/js/offline.js",
     "./mobile/js/readings.js",
-    "./mobile/js/review.js"
+    "./mobile/js/review.js",
+    "./mobile/js/search.js"
   ],
   "dataFiles": [
     "./wordbank.js",

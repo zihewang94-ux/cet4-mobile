@@ -84,6 +84,11 @@
 
     updateHeaderChrome(tabName);
 
+    if (tabName !== "dictation") {
+      var sBtn = document.getElementById("searchOpenBtn");
+      if (sBtn) sBtn.classList.remove("hidden");
+    }
+
     var mod = App.modules[tabName];
     if (mod && typeof mod.onEnter === "function") {
       mod.onEnter(params || {});
@@ -137,6 +142,9 @@
 
     if (App.modules.review && typeof App.modules.review.init === "function") {
       App.modules.review.init();
+    }
+    if (App.Search && typeof App.Search.init === "function") {
+      App.Search.init();
     }
 
     // Always open on Tab 1 (dictation) with Preview mode first

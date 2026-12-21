@@ -19,7 +19,8 @@
     HANDOFF: "cet4_today_review_handoff_v1",
     AUDIO_SOURCE: "cet4_audio_source_v2",
     MOBILE_PREFS: "cet4_mobile_prefs_v1",
-    REPORT_BOX: "cet4_mobile_report_box_v1"
+    REPORT_BOX: "cet4_mobile_report_box_v1",
+    SEARCH_HISTORY: "cet4_mobile_search_history_v1"
   };
 
   var DEFAULT_DICT_STORE = {
