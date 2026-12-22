@@ -3,14 +3,13 @@
 // 词条字段：word, ipa, syllables, hint, pos, meaning, collocation, collocationZh, cloze, clozeZh, note
 
 window.WORDBANK = {
-  updatedAt: "2026-12-21",
+  updatedAt: "2026-12-22",
   stubbornWords: [
-    { word: "feature", streak: 2, wrongHistory: ["feasure"], lastMissedAt: "2026-12-19", lastPassedAt: "2026-12-21" },
-    { word: "anxious", streak: 1, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "2026-12-21" },
-    { word: "pronounce", streak: 0, wrongHistory: ["pronource"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
-    { word: "destination", streak: 0, wrongHistory: ["diatination"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
-    { word: "encounter", streak: 0, wrongHistory: ["incounter"], lastMissedAt: "2026-12-21", lastPassedAt: "" },
-    { word: "familiar", streak: 0, wrongHistory: ["familiry"], lastMissedAt: "2026-12-21", lastPassedAt: "" }
+    { word: "anxious", streak: 2, wrongHistory: ["enxious"], lastMissedAt: "2026-12-20", lastPassedAt: "2026-12-22" },
+    { word: "pronounce", streak: 1, wrongHistory: ["pronource"], lastMissedAt: "2026-12-21", lastPassedAt: "2026-12-22" },
+    { word: "destination", streak: 1, wrongHistory: ["diatination"], lastMissedAt: "2026-12-21", lastPassedAt: "2026-12-22" },
+    { word: "encounter", streak: 1, wrongHistory: ["incounter"], lastMissedAt: "2026-12-21", lastPassedAt: "2026-12-22" },
+    { word: "familiar", streak: 1, wrongHistory: ["familiry"], lastMissedAt: "2026-12-21", lastPassedAt: "2026-12-22" }
   ],
   decks: [
     {

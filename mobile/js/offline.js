@@ -29,7 +29,9 @@
     totalCount: 0,
     totalBytes: 0,
     lastCheckedText: "",
-    lastErrorText: ""
+    lastErrorText: "",
+    applyingUpdate: false,
+    lastBgCheckAt: 0
   };
 
   function getBaseDirUrl() {
@@ -72,15 +74,23 @@
   }
 
   async function loadBuildMeta(forceNet) {
+    var ctrl = forceNet && typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000) : null;
     try {
       var url = toAbsUrl("./build-meta.json") + (forceNet ? "?t=" + Date.now() : "");
-      var resp = await fetch(url, forceNet ? { cache: "no-store" } : undefined);
+      var opts = forceNet
+        ? { cache: "no-store", signal: ctrl ? ctrl.signal : undefined }
+        : undefined;
+      var resp = await fetch(url, opts);
+      if (timer) clearTimeout(timer);
       if (resp && resp.ok) {
         var json = await resp.json();
         if (!forceNet) state.meta = json;
         return json;
       }
-    } catch (e) {}
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+    }
     return null;
   }
 
@@ -380,7 +390,103 @@
     App.showToast("已清理离线音频缓存（学习记录未受影响）");
   }
 
+  function applyWaitingUpdate(worker) {
+    var target = worker || state.waitingWorker || (state.swReg && state.swReg.waiting);
+    if (!target || state.applyingUpdate) return false;
+    state.applyingUpdate = true;
+    notifyUiUpdate(false);
+    App.showToast("🎉 正在切换到新版词库…", 2200);
+
+    var reloaded = false;
+    function doReload() {
+      if (reloaded) return;
+      reloaded = true;
+      global.location.reload();
+    }
+
+    if (global.navigator && global.navigator.serviceWorker) {
+      global.navigator.serviceWorker.addEventListener("controllerchange", doReload, { once: true });
+    }
+    try {
+      target.postMessage({ type: "SKIP_WAITING" });
+    } catch (e) {
+      doReload();
+      return true;
+    }
+    setTimeout(doReload, 3200);
+    return true;
+  }
+
+  async function triggerAndWaitForWaitingWorker(reg, timeoutMs) {
+    if (!reg) return { worker: null, failed: false };
+    if (reg.waiting) return { worker: reg.waiting, failed: false };
+
+    return new Promise(function (resolve) {
+      var done = false;
+      var foundWorker = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        resolve({ worker: reg.waiting || null, failed: false, timedOut: true });
+      }, timeoutMs || 25000);
+
+      function finish(res) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(res);
+      }
+
+      function watchWorker(w) {
+        if (!w) return;
+        foundWorker = true;
+        if (w.state === "installed") {
+          finish({ worker: w, failed: false });
+          return;
+        }
+        if (w.state === "redundant") {
+          finish({ worker: null, failed: true });
+          return;
+        }
+        w.addEventListener("statechange", function () {
+          if (w.state === "installed") finish({ worker: w, failed: false });
+          else if (w.state === "redundant") finish({ worker: null, failed: true });
+        });
+      }
+
+      function onFound() {
+        reg.removeEventListener("updatefound", onFound);
+        watchWorker(reg.installing);
+      }
+
+      if (reg.installing) {
+        watchWorker(reg.installing);
+      } else {
+        reg.addEventListener("updatefound", onFound);
+      }
+
+      Promise.resolve()
+        .then(function () { return reg.update(); })
+        .catch(function () {})
+        .then(function () {
+          setTimeout(function () {
+            if (done) return;
+            if (reg.waiting) {
+              finish({ worker: reg.waiting, failed: false });
+            } else if (!foundWorker && !reg.installing) {
+              reg.removeEventListener("updatefound", onFound);
+              finish({ worker: null, failed: false, noSwChange: true });
+            }
+          }, 500);
+        });
+    });
+  }
+
   async function checkForUpdates() {
+    if (state.waitingWorker || (state.swReg && state.swReg.waiting)) {
+      applyWaitingUpdate(state.waitingWorker || state.swReg.waiting);
+      return;
+    }
     if (global.navigator && global.navigator.onLine === false) {
       App.showToast("当前处于离线状态，连网后再检查更新");
       return;
@@ -393,23 +499,54 @@
       notifyUiUpdate();
       return;
     }
-    if (state.swReg) {
-      try { await state.swReg.update(); } catch (e) {}
-    }
+
     var curVersion = state.meta && state.meta.version;
-    if (remote.version && (!curVersion || remote.version !== curVersion)) {
-      state.meta = remote;
-      state.lastCheckedText = "发现新版本 [" + remote.version + "]（词库 " + (remote.wordbankUpdatedAt || "") + "）";
-      if (state.waitingWorker) {
-        state.waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    var hasNewVersion = !!(remote.version && (!curVersion || remote.version !== curVersion));
+
+    if (!hasNewVersion) {
+      if (state.swReg) {
+        try { await state.swReg.update(); } catch (e) {}
       }
-      App.showToast("🎉 发现新版词库，正在应用并刷新…", 2000);
-      setTimeout(function () { global.location.reload(); }, 1800);
-    } else {
+      if (state.swReg && state.swReg.waiting) {
+        state.waitingWorker = state.swReg.waiting;
+        applyWaitingUpdate(state.waitingWorker);
+        return;
+      }
       state.lastCheckedText = "已是最新版本" + (curVersion ? " [" + curVersion + "]" : "");
       App.showToast("✅ 已是最新词库");
       notifyUiUpdate();
+      return;
     }
+
+    state.lastCheckedText = "发现新版本 [" + remote.version + "]（词库 " + (remote.wordbankUpdatedAt || "") + "），正在安全下载…";
+    notifyUiUpdate();
+    App.showToast("⬇️ 发现新版词库，正在校验下载…", 2600);
+
+    if (state.swReg) {
+      var res = await triggerAndWaitForWaitingWorker(state.swReg, 25000);
+      if (res.worker) {
+        state.meta = remote;
+        state.waitingWorker = res.worker;
+        state.lastCheckedText = "新版本 [" + remote.version + "] 已校验完成，正在应用…";
+        applyWaitingUpdate(res.worker);
+        return;
+      }
+      if (res.failed || res.timedOut) {
+        state.lastCheckedText = "⚠️ 新版 [" + remote.version + "] 下载未完整，已保留旧版缓存防卡死，请网络稳定后重试";
+        App.showToast("⚠️ 新版下载未完整，已安全保留旧版", 3400);
+        notifyUiUpdate();
+        return;
+      }
+      if (res.noSwChange) {
+        state.lastCheckedText = "云端缓存尚在同步新版 [" + remote.version + "]，请 1 分钟后再点检查更新";
+        App.showToast("⏳ 云端正在同步新版，稍后再点一次", 3000);
+        notifyUiUpdate();
+        return;
+      }
+    }
+
+    state.meta = remote;
+    global.location.reload();
   }
 
   function isStandaloneMode() {
@@ -500,6 +637,13 @@
         (standalone ? '<span class="badge badge-success">桌面App模式</span>' : "") +
       "</div>";
 
+    var hasWaitingUpdate = !!(state.waitingWorker || (state.swReg && state.swReg.waiting));
+    var updateReadyHtml = hasWaitingUpdate
+      ? '<button type="button" class="btn btn-primary btn-block" id="offApplyUpdateBtn"' + (state.applyingUpdate ? " disabled" : "") + ">" +
+          (state.applyingUpdate ? "⏳ 正在切换到新版…" : "🚀 新版词库已就绪，点击立即刷新应用") +
+        "</button>"
+      : "";
+
     return (
       '<div class="card" style="display:flex;flex-direction:column;gap:10px;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
@@ -507,6 +651,7 @@
           '<span class="badge">' + (online ? "🟢 在线" : "🟠 离线模式") + " · v" + App.escapeHtml(version) + "</span>" +
         "</div>" +
         envStatusHtml +
+        updateReadyHtml +
         (!hasCaches
           ? '<div class="banner banner-warn">当前环境不支持离线缓存（若在局域网 http:// 下，请改用 HTTPS 地址：<code>https://zihewang94-ux.github.io/cet4-mobile/</code>）。</div>'
           : "") +
@@ -536,6 +681,12 @@
 
   function bindOfflineCardEvents(container) {
     if (!container) return;
+    var applyBtn = container.querySelector("#offApplyUpdateBtn");
+    if (applyBtn) {
+      applyBtn.addEventListener("click", function () {
+        applyWaitingUpdate(state.waitingWorker || (state.swReg && state.swReg.waiting));
+      });
+    }
     var cacheBtn = container.querySelector("#offCacheAllBtn");
     if (cacheBtn) cacheBtn.addEventListener("click", startCacheAllAudio);
     var cancelBtn = container.querySelector("#offCancelDlBtn");
@@ -567,12 +718,21 @@
 
     if ("serviceWorker" in global.navigator) {
       try {
-        var reg = await global.navigator.serviceWorker.register("./sw.js", { scope: "./" });
+        var reg = await global.navigator.serviceWorker.register("./sw.js", {
+          scope: "./",
+          updateViaCache: "none"
+        });
         state.swReg = reg;
+        state.lastBgCheckAt = Date.now();
         if (reg.waiting) state.waitingWorker = reg.waiting;
         if (reg.installing) {
           reg.installing.addEventListener("statechange", function () {
-            if (reg.active) notifyUiUpdate();
+            if (reg.waiting) {
+              state.waitingWorker = reg.waiting;
+              notifyUiUpdate();
+            } else if (reg.active) {
+              notifyUiUpdate();
+            }
           });
         }
         reg.addEventListener("updatefound", function () {
@@ -581,19 +741,32 @@
           nw.addEventListener("statechange", function () {
             if (nw.state === "installed" && global.navigator.serviceWorker.controller) {
               state.waitingWorker = nw;
-              App.showToast("✨ 发现新版词库，点进度页检查更新可立即应用", 2600);
+              state.lastCheckedText = "新版词库已在后台校验就绪，点上方按钮立即应用（或下次重开自动生效）";
+              notifyUiUpdate();
+              App.showToast("✨ 新版词库已就绪，重开或到进度页一键刷新", 3200);
             } else if (nw.state === "activated") {
               notifyUiUpdate();
             }
           });
         });
+
+        // Gently check for SW updates when returning to foreground (throttled to 30 min, non-blocking)
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState !== "visible") return;
+          if (global.navigator && global.navigator.onLine === false) return;
+          var now = Date.now();
+          if (now - state.lastBgCheckAt < 30 * 60 * 1000) return;
+          state.lastBgCheckAt = now;
+          reg.update().catch(function () {});
+        });
+
         notifyUiUpdate();
       } catch (e) {}
     }
 
     setTimeout(function () {
       runTieredSmartPreheat();
-    }, 1500);
+    }, 3000);
   }
 
   App.Offline = {

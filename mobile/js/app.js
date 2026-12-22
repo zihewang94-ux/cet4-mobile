@@ -149,15 +149,26 @@
 
     // Always open on Tab 1 (dictation) with Preview mode first
     switchTab("dictation");
+    global.__APP_BOOTED__ = true;
 
     if (App.Offline && typeof App.Offline.init === "function") {
       App.Offline.init();
     }
   }
 
+  function safeBoot() {
+    try {
+      boot();
+    } catch (err) {
+      if (typeof global.__showBootRecovery === "function") {
+        global.__showBootRecovery(err && err.message ? err.message : String(err));
+      }
+    }
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", safeBoot);
   } else {
-    boot();
+    safeBoot();
   }
 })(typeof window !== "undefined" ? window : globalThis);

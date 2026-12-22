@@ -9,7 +9,7 @@
 // ============================================================================
 
 window.STUDY_STATUS = {
-  updatedAt: "2026-12-21",
+  updatedAt: "2026-12-22",
   source: "01-学习进度与打卡总表.md",
 
   // ---------- 学习者画像与战略（AGENTS.md §1） ----------
@@ -47,7 +47,7 @@ window.STUDY_STATUS = {
     lessonsDone: 10, lessonsTotal: 81,
     cyclesDone: 1, cyclesTotal: 16,
     wordsDone: 250, wordsTotal: 1670,
-    stubbornIn: 6, stubbornOut: 20,
+    stubbornIn: 5, stubbornOut: 21,
     lastR1Accuracy: null
   },
 

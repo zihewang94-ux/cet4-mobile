@@ -11,13 +11,34 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./mobile/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./mobile/icons/icon-192.png" />
+  <style>
+    html, body { margin: 0; background: var(--bg, #f4efe6); color: var(--text, #221f1a); font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+    .boot-guard { max-width: 360px; margin: 48px auto; padding: 20px 18px; border-radius: 16px; background: var(--surface, #fffdf9); border: 1px solid var(--border, #e5dccd); text-align: center; box-shadow: 0 6px 20px rgba(34, 31, 26, 0.06); }
+    .boot-guard-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--text, #221f1a); }
+    .boot-guard-desc { font-size: 0.84rem; color: var(--text-secondary, #585046); line-height: 1.5; }
+    .boot-guard-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .boot-guard-actions[hidden] { display: none; }
+    .boot-btn { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border-strong, #d0c3ae); background: var(--surface-muted, #f6f1e7); color: var(--text, #221f1a); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .boot-btn-primary { border-color: var(--accent, #2b5946); background: var(--accent, #2b5946); color: #fff; }
+    .boot-guard-note { margin-top: 10px; font-size: 0.74rem; color: var(--text-muted, #786e62); }
+  </style>
   <link rel="stylesheet" href="./mobile/app.css" />
   <script>
     window.__deferredInstallPrompt = null;
+    window.__APP_BOOTED__ = false;
+    window.__BOOT_LOAD_ERRORS__ = [];
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       window.__deferredInstallPrompt = e;
     });
+    window.addEventListener("error", function (e) {
+      if (window.__APP_BOOTED__) return;
+      var t = e && e.target;
+      if (t && (t.tagName === "SCRIPT" || (t.tagName === "LINK" && t.rel === "stylesheet"))) {
+        var src = t.src || t.href || "";
+        if (src) window.__BOOT_LOAD_ERRORS__.push(src.split("/").pop());
+      }
+    }, true);
   </script>
 </head>
 <body>
@@ -40,7 +61,17 @@
 
     <!-- Main Scrollable Tab Viewport -->
     <main class="tab-viewport" id="tabViewport">
-      <section id="tab-dictation" class="tab-panel active" aria-label="听写自测"></section>
+      <section id="tab-dictation" class="tab-panel active" aria-label="听写自测">
+        <div id="bootGuard" class="boot-guard">
+          <div class="boot-guard-title" id="bootGuardTitle">🎧 正在进入四级复习…</div>
+          <div class="boot-guard-desc" id="bootGuardDesc">正在唤醒本地词库与离线引擎</div>
+          <div class="boot-guard-actions" id="bootGuardActions" hidden>
+            <button type="button" class="boot-btn boot-btn-primary" id="bootRetryBtn">🔄 重新加载</button>
+            <button type="button" class="boot-btn" id="bootRepairBtn">🧹 修复外壳缓存并重启</button>
+          </div>
+          <div class="boot-guard-note" id="bootGuardNote" hidden>仅重置页面外壳缓存，不会删除学习记录与已缓存美音</div>
+        </div>
+      </section>
       <section id="tab-review" class="tab-panel hidden" aria-label="今日复习"></section>
       <section id="tab-readings" class="tab-panel hidden" aria-label="课文精读"></section>
       <section id="tab-dashboard" class="tab-panel hidden" aria-label="进度看板"></section>
@@ -141,5 +172,98 @@
   <script src="./mobile/js/search.js"></script>
   <script src="./mobile/js/offline.js"></script>
   <script src="./mobile/js/app.js"></script>
+  <script>
+    (function () {
+      function showBootRecovery(reason) {
+        if (window.__APP_BOOTED__) return;
+        var guard = document.getElementById("bootGuard");
+        var title = document.getElementById("bootGuardTitle");
+        var desc = document.getElementById("bootGuardDesc");
+        var actions = document.getElementById("bootGuardActions");
+        var note = document.getElementById("bootGuardNote");
+        if (!guard) {
+          var panel = document.getElementById("tab-dictation");
+          if (!panel) return;
+          panel.innerHTML =
+            '<div id="bootGuard" class="boot-guard">' +
+              '<div class="boot-guard-title" id="bootGuardTitle"></div>' +
+              '<div class="boot-guard-desc" id="bootGuardDesc"></div>' +
+              '<div class="boot-guard-actions" id="bootGuardActions">' +
+                '<button type="button" class="boot-btn boot-btn-primary" id="bootRetryBtn">🔄 重新加载</button>' +
+                '<button type="button" class="boot-btn" id="bootRepairBtn">🧹 修复外壳缓存并重启</button>' +
+              "</div>" +
+              '<div class="boot-guard-note" id="bootGuardNote">仅重置页面外壳缓存，不会删除学习记录与已缓存美音</div>' +
+            "</div>";
+          title = document.getElementById("bootGuardTitle");
+          desc = document.getElementById("bootGuardDesc");
+          actions = document.getElementById("bootGuardActions");
+          note = document.getElementById("bootGuardNote");
+        }
+        if (title) title.textContent = "⚠️ 页面启动未完成";
+        if (desc) {
+          var errs = window.__BOOT_LOAD_ERRORS__ || [];
+          desc.textContent = reason
+            ? "启动异常：" + reason
+            : errs.length
+              ? "部分脚本未能加载（" + errs.slice(0, 3).join("、") + "），可能因网络波动或旧缓存残缺所致。"
+              : "加载超时，可能因网络波动或旧缓存残缺所致。请点击下方按钮恢复。";
+        }
+        if (actions) actions.hidden = false;
+        if (note) note.hidden = false;
+
+        var retryBtn = document.getElementById("bootRetryBtn");
+        if (retryBtn && !retryBtn.__bound) {
+          retryBtn.__bound = true;
+          retryBtn.addEventListener("click", function () {
+            window.location.reload();
+          });
+        }
+        var repairBtn = document.getElementById("bootRepairBtn");
+        if (repairBtn && !repairBtn.__bound) {
+          repairBtn.__bound = true;
+          repairBtn.addEventListener("click", function () {
+            repairBtn.disabled = true;
+            repairBtn.textContent = "正在修复外壳缓存…";
+            var tasks = [];
+            if ("caches" in window) {
+              tasks.push(
+                window.caches.keys().then(function (keys) {
+                  return Promise.all(
+                    keys.map(function (k) {
+                      return k.indexOf("cet4-shell-") === 0 ? window.caches.delete(k) : Promise.resolve();
+                    })
+                  );
+                }).catch(function () {})
+              );
+            }
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                }).catch(function () {})
+              );
+            }
+            Promise.all(tasks).finally(function () {
+              window.location.reload();
+            });
+          });
+        }
+      }
+
+      window.__showBootRecovery = showBootRecovery;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+          if (!window.__APP_BOOTED__ && window.__BOOT_LOAD_ERRORS__ && window.__BOOT_LOAD_ERRORS__.length) {
+            showBootRecovery();
+          }
+        }, 120);
+      });
+
+      setTimeout(function () {
+        if (!window.__APP_BOOTED__) showBootRecovery();
+      }, 4500);
+    })();
+  </script>
 </body>
 </html>
